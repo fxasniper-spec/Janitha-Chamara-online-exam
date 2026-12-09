@@ -9,8 +9,8 @@
 
   var sampleSiteConfig = {
     supabase: {
-      url: 'https://ambzljoujgrubdzydyhs.supabase.co',
-      publishableKey: 'sb_publishable_OpNR3OJm2-tl1zu1J8ZzuQ_PXWrXvQz'
+      url: 'https://prshxhbqsfwtaayogjxp.supabase.co',
+      publishableKey: 'sb_publishable_oJiqCd2iu6rDBOduxqd2pw_LpGJZ_-K'
     },
 
     /* Teacher & Brand Identity */

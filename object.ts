@@ -1,10 +1,10 @@
 import { S3Client, DeleteObjectCommand } from '@aws-sdk/client-s3';
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://ambzljoujgrubdzydyhs.supabase.co').replace(/\/+$/, '');
+const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://prshxhbqsfwtaayogjxp.supabase.co').replace(/\/+$/, '');
 const SUPABASE_PUBLISHABLE_KEY =
   process.env.SUPABASE_ANON_KEY ||
   process.env.SUPABASE_PUBLISHABLE_KEY ||
-  'sb_publishable_OpNR3OJm2-tl1zu1J8ZzuQ_PXWrXvQz';
+  'sb_publishable_oJiqCd2iu6rDBOduxqd2pw_LpGJZ_-K';
 
 interface R2Config {
   accessKeyId: string;

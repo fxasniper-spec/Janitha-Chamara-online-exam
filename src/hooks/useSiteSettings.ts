@@ -10,12 +10,12 @@ export interface LiveSiteSettings {
 const CACHE_KEY = 'jc_landing_settings_cache';
 
 const SUPABASE_URL = (
-  import.meta.env.VITE_SUPABASE_URL || 'https://ambzljoujgrubdzydyhs.supabase.co'
+  import.meta.env.VITE_SUPABASE_URL || 'https://prshxhbqsfwtaayogjxp.supabase.co'
 ).replace(/\/+$/, '');
 
 const SUPABASE_PUBLISHABLE_KEY =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  'sb_publishable_OpNR3OJm2-tl1zu1J8ZzuQ_PXWrXvQz';
+  'sb_publishable_oJiqCd2iu6rDBOduxqd2pw_LpGJZ_-K';
 
 const DEFAULT_SETTINGS: LiveSiteSettings = {
   examYear: SITE_BRAND.examYear,

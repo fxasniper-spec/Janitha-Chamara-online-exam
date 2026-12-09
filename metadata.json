@@ -1,0 +1,6 @@
+{
+  "name": "සලිදු මදුක්‍රිශාන් | උසස් පෙළ සිංහල මාර්ගගත විභාග ද්වාරය",
+  "description": "සලිදු මදුක්‍රිශාන් උසස් පෙළ සිංහල මාර්ගගත පන්ති, බහුවරණ සහ PDF විභාග ද්වාරය.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

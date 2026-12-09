@@ -46,7 +46,7 @@
   var getState = function () { return window.__classproGetState ? window.__classproGetState() : (typeof state !== 'undefined' ? state : null); };
   var isStudent = function () { var st = getState(); return !!(st && st.currentUser && st.currentUser.role === 'student'); };
   var card = 'bg-white rounded-2xl border border-slate-200 shadow-sm';
-  var primary = 'bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC]';
+  var primary = 'bg-[#C81E3A] hover:bg-[#9E142B] text-white';
 
   function toast(msg, type) {
     if (typeof window.showToast === 'function') showToast(msg, type || 'info');
@@ -468,6 +468,10 @@
     if (!exam) return '';
     if (isValidHttpsUrl(exam.external_pdf_url)) return exam.external_pdf_url;
     if (isValidHttpsUrl(exam.pdf_path)) return exam.pdf_path;
+    var rawPath = String(exam.external_pdf_url || exam.pdf_path || '').trim();
+    if (/^(exam-pdfs|uploads)\/[a-zA-Z0-9._-]+$/.test(rawPath) && typeof window.__resolveR2MediaUrl === 'function') {
+      return window.__resolveR2MediaUrl(rawPath);
+    }
     return '';
   }
   async function resolveExamPdfUrl(exam) {
@@ -540,13 +544,20 @@
       }
       var downloadUrl = await resolveExamPdfUrl(exam);
       if (exam === S.exam || (S.exam && S.exam.id === targetExamId)) S.pdfUrl = downloadUrl;
+      var extractR2ProxyUrl = function (u) {
+        var m = String(u || '').match(/((?:exam-pdfs|uploads)\/[a-zA-Z0-9._-]+)(?:[?#].*)?$/);
+        return m ? ('/api/r2/object?key=' + encodeURIComponent(m[1])) : '';
+      };
+      var proxyFallbackUrl = extractR2ProxyUrl(downloadUrl);
+      var currentFetchUrl = downloadUrl;
       var lastErr;
       for (var attempt = 0; attempt < 2; attempt++) {
         var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
         try {
-          var resp = await fetch(downloadUrl, {
-            mode: 'cors',
+          var isSameOriginProxy = currentFetchUrl.indexOf('/api/r2/object') === 0;
+          var resp = await fetch(currentFetchUrl, {
+            mode: isSameOriginProxy ? 'same-origin' : 'cors',
             credentials: 'omit',
             signal: ctrl ? ctrl.signal : undefined
           });
@@ -578,6 +589,10 @@
           var st = err && err.httpStatus;
           var nonRetryableHttp = st === 400 || st === 401 || st === 403 || st === 404 || st === 410 || st === 429;
           var isTimeoutAbort = err && err.name === 'AbortError';
+          if (attempt === 0 && proxyFallbackUrl && currentFetchUrl !== proxyFallbackUrl && (!st || st >= 500)) {
+            currentFetchUrl = proxyFallbackUrl;
+            continue;
+          }
           if (attempt === 1 || nonRetryableHttp || isTimeoutAbort || (S.exam && targetExamId && S.exam.id !== targetExamId)) break;
           await sleep(1200);
         }
@@ -803,11 +818,11 @@
           : (attMeta.used > 0 ? ('Retake Exam (' + (attMeta.remaining === null ? 'Unlimited' : attMeta.remaining + ' left') + ')') : 'Start Exam'));
       return '<article class="' + card + ' p-5 flex flex-col gap-4">' +
         '<div class="flex items-start justify-between gap-3"><div><h2 class="font-extrabold text-slate-900 text-lg">' + esc(e.title) + '</h2><p class="text-sm text-slate-500 mt-1">' + esc([e.subject, e.grade].filter(Boolean).join(' · ')) + '</p></div>' +
-        '<span class="text-xs font-bold px-3 py-1 rounded-full ' + (disabled ? 'bg-amber-50 text-amber-700' : (attMeta.inProgress ? 'bg-[#F1E2BE] text-[#1F3D2B]' : 'bg-emerald-50 text-emerald-700')) + '">' + (attMeta.inProgress && !disabled ? 'In Progress' : status) + '</span></div>' +
+        '<span class="text-xs font-bold px-3 py-1 rounded-full ' + (disabled ? 'bg-amber-50 text-amber-700' : (attMeta.inProgress ? 'bg-[#FCECEF] text-[#C81E3A]' : 'bg-emerald-50 text-emerald-700')) + '">' + (attMeta.inProgress && !disabled ? 'In Progress' : status) + '</span></div>' +
         badgesHtml +
         schedHtml +
         '<div class="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 text-center"><div><b class="block text-slate-900">' + e.duration_min + '</b><small class="text-slate-500">Minutes</small></div><div><b class="block text-slate-900">' + e.question_count + '</b><small class="text-slate-500">Questions</small></div><div><b class="block text-slate-900">' + (Number(e.question_count) * Number(e.marks_per_question)) + '</b><small class="text-slate-500">Total marks</small></div></div>' +
-        '<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2"><span>Attempts</span><span class="font-bold text-[#1F3D2B]">' + esc(attText) + '</span></div>' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2"><span>Attempts</span><span class="font-bold text-[#102038]">' + esc(attText) + '</span></div>' +
         (+e.negative_marks > 0 ? '<div class="text-xs font-semibold text-amber-700 bg-amber-50 rounded-xl px-3 py-2">Negative marking: −' + +e.negative_marks + ' mark(s) per wrong answer</div>' : '') +
         '<button type="button" ' + (disabled ? 'disabled' : '') + ' onpointerenter="pdfxStudent.prefetch(\'' + esc(e.id) + '\')" onfocus="pdfxStudent.prefetch(\'' + esc(e.id) + '\')" onclick="pdfxStudent.start(\'' + esc(e.id) + '\', this)" class="w-full rounded-xl px-4 py-3 text-sm font-bold ' + (disabled ? 'bg-slate-200 text-slate-500' : primary) + '">' + btnLabel + '</button></article>';
     }).join('');
@@ -965,7 +980,7 @@
         if (host) {
           host.innerHTML = '<div class="p-8 text-center text-rose-700 text-sm bg-white rounded-2xl border border-rose-200 max-w-lg mx-auto space-y-3">' +
             '<div>PDF could not be displayed. ' + esc(S.pdfError) + '</div>' +
-            '<button type="button" onclick="pdfxStudent.retryPdf()" class="px-4 py-2 rounded-xl bg-[#1F3D2B] text-[#FBF7EC] text-xs font-bold">Retry Download</button>' +
+            '<button type="button" onclick="pdfxStudent.retryPdf()" class="px-4 py-2 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold">Retry Download</button>' +
           '</div>';
         }
       } finally {
@@ -1458,9 +1473,9 @@
     for (var o = 1; o <= optCount; o++) {
       var sel = chosen === o;
       bubbles += '<button type="button" onclick="pdfxStudent.answer(' + q + ',' + o + ',false)" class="h-9 flex-1 min-w-0 max-w-[44px] rounded-xl border text-xs font-extrabold transition ' +
-        (sel ? 'bg-[#1F3D2B] border-[#1F3D2B] text-[#FBF7EC] shadow-sm' : 'bg-white border-slate-300 text-slate-700 hover:border-[#2F5A40] hover:bg-[#FBF7EC]') + '">' + LETTERS[o - 1] + '</button>';
+        (sel ? 'bg-[#C81E3A] border-[#C81E3A] text-white shadow-sm' : 'bg-white border-slate-300 text-slate-700 hover:border-[#C81E3A] hover:bg-[#FFF8F9]') + '">' + LETTERS[o - 1] + '</button>';
     }
-    return '<span class="w-7 sm:w-8 shrink-0 text-xs font-extrabold ' + (active ? 'text-[#2F5A40]' : chosen ? 'text-[#1F3D2B]' : 'text-slate-500') + '">Q' + q + '</span>' +
+    return '<span class="w-7 sm:w-8 shrink-0 text-xs font-extrabold ' + (active ? 'text-[#C81E3A]' : chosen ? 'text-[#102038]' : 'text-slate-500') + '">Q' + q + '</span>' +
       '<div class="flex flex-1 min-w-0 gap-1 sm:gap-1.5" onclick="event.stopPropagation()">' + bubbles + '</div>' +
       '<button type="button" onclick="event.stopPropagation();pdfxStudent.flag(' + q + ')" title="Flag for review" class="h-8 w-8 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold ' +
       (flg ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-400 hover:text-amber-600') + '">⚑</button>';
@@ -1470,8 +1485,8 @@
     var chosen = Number(S.answers[String(q)] || 0);
     var active = S.currentQ === q;
     return 'flex items-center gap-2 px-2.5 py-2 rounded-xl border cursor-pointer transition ' +
-      (active ? 'bg-[#FBF7EC] border-[#C9953A] ring-1 ring-[#C9953A]'
-        : chosen ? 'bg-[#E4EBDD]/50 border-[#5B7355]/40' : 'bg-white border-slate-200/80');
+      (active ? 'bg-[#FFF8F9] border-[#C81E3A] ring-1 ring-[#C81E3A]'
+        : chosen ? 'bg-[#FCECEF]/50 border-[#F5C2CB]' : 'bg-white border-slate-200/80');
   }
 
   function updateOmrSummary() {
@@ -1507,14 +1522,14 @@
           var on = S.filter === id;
           b.textContent = labels[id] || '';
           b.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition ' +
-            (on ? 'bg-[#1F3D2B] text-[#FBF7EC] shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70');
+            (on ? 'bg-[#C81E3A] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70');
         }
         return;
       }
       var tab = function (id, label) {
         var on = S.filter === id;
         return '<button type="button" data-filter-id="' + id + '" onclick="pdfxStudent.setFilter(\'' + id + '\')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition ' +
-          (on ? 'bg-[#1F3D2B] text-[#FBF7EC] shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70') + '">' + label + '</button>';
+          (on ? 'bg-[#C81E3A] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70') + '">' + label + '</button>';
       };
       fhost.innerHTML = tab('all', labels.all) +
         tab('unanswered', labels.unanswered) +
@@ -1712,7 +1727,7 @@
     for (var i = 1; i <= Number(S.exam.option_count); i++) {
       var sel = chosen === i;
       opts += '<button type="button" onclick="pdfxStudent.answer(' + q + ',' + i + ',true)" class="pdfx-bar-opt flex-1 min-w-0 max-w-[60px] h-11 rounded-xl border-2 text-sm font-extrabold transition ' +
-        (sel ? 'bg-[#1F3D2B] border-[#1F3D2B] text-[#FBF7EC] shadow-sm' : 'bg-white border-slate-200 text-slate-700 active:scale-95') + '">' + LETTERS[i - 1] + '</button>';
+        (sel ? 'bg-[#C81E3A] border-[#C81E3A] text-white shadow-sm' : 'bg-white border-slate-200 text-slate-700 active:scale-95') + '">' + LETTERS[i - 1] + '</button>';
     }
 
     host.innerHTML =
@@ -1766,7 +1781,7 @@
       /* Persistent offline / retry submission banner */
       '<div id="pdfx-offline-banner" class="' + (S.submitFailed ? '' : 'hidden ') + 'shrink-0 bg-amber-50 border-b border-amber-200 px-3 sm:px-4 py-2 text-xs font-bold text-amber-900 flex flex-wrap items-center justify-between gap-2 z-30">' +
         '<span>Network issue detected — all marked answers are safely stored locally.</span>' +
-        '<button type="button" onclick="pdfxStudent.retrySubmit()" class="px-3 py-1 rounded-lg bg-[#1F3D2B] text-[#FBF7EC] font-bold shrink-0">Retry Submit</button>' +
+        '<button type="button" onclick="pdfxStudent.retrySubmit()" class="px-3 py-1 rounded-lg bg-[#102038] text-white font-bold shrink-0">Retry Submit</button>' +
       '</div>' +
 
       /* Top Bar */
@@ -1795,7 +1810,7 @@
             '<div class="text-[9px] uppercase font-bold text-slate-400 leading-none">Time left</div>' +
             '<div id="pdfx-clock" class="text-sm sm:text-xl font-extrabold text-slate-900 tabular-nums leading-tight">--:--</div>' +
           '</div>' +
-          '<button type="button" onclick="pdfxStudent.toggleMobileOmr(true)" class="lg:hidden min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-slate-700 whitespace-nowrap">OMR <span id="pdfx-mob-omr-count" class="text-[#2F5A40]">' + answered + '/' + total + '</span></button>' +
+          '<button type="button" onclick="pdfxStudent.toggleMobileOmr(true)" class="lg:hidden min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-slate-700 whitespace-nowrap">OMR <span id="pdfx-mob-omr-count" class="text-[#C81E3A]">' + answered + '/' + total + '</span></button>' +
           '<button type="button" id="pdfx-submit-btn" ' + (S.busy ? 'disabled ' : '') + 'onclick="pdfxStudent.submit(false)" class="rounded-xl min-h-[38px] px-3 sm:px-5 py-2 sm:py-2.5 font-bold text-xs sm:text-sm whitespace-nowrap ' + primary + ' shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">' + (S.busy ? 'Submitting…' : 'Submit') + '</button>' +
         '</div>' +
       '</header>' +
@@ -1820,9 +1835,9 @@
         '<div id="pdfx-pdf-scroll" class="min-w-0 max-w-full overflow-auto overscroll-contain [-webkit-overflow-scrolling:touch] bg-slate-200/75 p-2 sm:p-5 pb-[calc(148px+env(safe-area-inset-bottom))] lg:pb-8">' +
           '<div id="pdfx-pages-host" class="space-y-4 min-w-0">' +
             '<div id="pdfx-loading-card" class="my-6 sm:my-10 mx-auto w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 text-center space-y-3">' +
-              '<div class="w-9 h-9 mx-auto rounded-full border-[3px] border-[#E4EBDD] border-t-[#1F3D2B] animate-spin"></div>' +
+              '<div class="w-9 h-9 mx-auto rounded-full border-[3px] border-[#FCECEF] border-t-[#C81E3A] animate-spin"></div>' +
               '<div id="pdfx-load-title" class="text-sm font-extrabold text-slate-900">' + esc(loadCopy.title) + '</div>' +
-              '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-load-bar" class="h-full bg-[#1F3D2B] transition-all duration-150" style="width:' + loadCopy.barWidth + '%"></div></div>' +
+              '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-load-bar" class="h-full bg-[#C81E3A] transition-all duration-150" style="width:' + loadCopy.barWidth + '%"></div></div>' +
               '<div id="pdfx-load-sub" class="text-xs font-medium text-slate-500">' + esc(loadCopy.sub) + '</div>' +
             '</div>' +
           '</div>' +
@@ -1833,9 +1848,9 @@
           '<div class="p-4 border-b border-slate-100 space-y-3 shrink-0">' +
             '<div class="flex items-center justify-between">' +
               '<h2 class="font-extrabold text-slate-900 text-sm">Answer Sheet (OMR)</h2>' +
-              '<span id="pdfx-answered-count" class="text-xs font-extrabold text-[#1F3D2B] bg-[#E4EBDD] px-2.5 py-1 rounded-full">' + answered + ' / ' + total + '</span>' +
+              '<span id="pdfx-answered-count" class="text-xs font-extrabold text-[#C81E3A] bg-[#FCECEF] px-2.5 py-1 rounded-full">' + answered + ' / ' + total + '</span>' +
             '</div>' +
-            '<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-omr-progress" class="h-full bg-[#1F3D2B] transition-all" style="width:' + (total ? Math.round((answered / total) * 100) : 0) + '%"></div></div>' +
+            '<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-omr-progress" class="h-full bg-[#C81E3A] transition-all" style="width:' + (total ? Math.round((answered / total) * 100) : 0) + '%"></div></div>' +
             '<div id="pdfx-omr-filters" class="flex gap-1.5"></div>' +
           '</div>' +
           '<div id="pdfx-omr-list" class="flex-1 overflow-y-auto p-3"></div>' +
@@ -1870,7 +1885,7 @@
       /* Submission Lock Overlay (shown immediately during submit / 0-12s auto-submit queue) */
       '<div id="pdfx-submit-lock-overlay" class="' + (S.busy ? '' : 'hidden ') + 'fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">' +
         '<div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-6 text-center space-y-3">' +
-          '<div class="w-10 h-10 mx-auto rounded-full border-4 border-[#E4EBDD] border-t-[#1F3D2B] animate-spin"></div>' +
+          '<div class="w-10 h-10 mx-auto rounded-full border-4 border-[#FCECEF] border-t-[#C81E3A] animate-spin"></div>' +
           '<div class="text-base font-extrabold text-slate-900">Submitting answers...</div>' +
           '<p id="pdfx-submit-lock-msg" class="text-xs text-slate-600 leading-relaxed">' + (S.autoSubmitting ? 'Time is up — your answers are safely locked and queued. Please stay on this page.' : 'Saving and grading your answers. Please stay on this page.') + '</p>' +
         '</div>' +
@@ -2126,13 +2141,13 @@
         '<div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 shadow-2xl space-y-5">' +
           '<div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">' +
             '<div class="min-w-0 flex-1">' +
-              '<div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2 py-0.5 rounded-md bg-[#F1E2BE] border border-[#C9953A]/35 text-[#1F3D2B] text-[10px] font-extrabold uppercase">PDF Review</span><span class="text-xs font-semibold text-slate-500">' + esc(rev.subject || m.subject || '') + '</span></div>' +
+              '<div class="flex flex-wrap items-center gap-2 mb-1"><span class="px-2 py-0.5 rounded-md bg-[#FCECEF] border border-[#F5C2CB] text-[#102038] text-[10px] font-extrabold uppercase">PDF Review</span><span class="text-xs font-semibold text-slate-500">' + esc(rev.subject || m.subject || '') + '</span></div>' +
               '<h3 class="text-base sm:text-lg font-extrabold text-slate-900 break-words">' + esc(examTitle) + '</h3>' +
             '</div>' +
             '<button type="button" onclick="closeCustomModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 shrink-0">Close</button>' +
           '</div>' +
           '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">' +
-            '<div class="bg-[#FBF7EC] border border-[#C9953A]/30 rounded-xl p-3"><div class="text-xl font-extrabold text-[#1F3D2B]">' + esc(scoreVal != null ? scoreVal : '—') + (totalMarks ? ' / ' + totalMarks : '') + '</div><div class="text-[11px] font-bold text-slate-500">Score</div></div>' +
+            '<div class="bg-[#FFF8F9] border border-[#F5C2CB] rounded-xl p-3"><div class="text-xl font-extrabold text-[#102038]">' + esc(scoreVal != null ? scoreVal : '—') + (totalMarks ? ' / ' + totalMarks : '') + '</div><div class="text-[11px] font-bold text-slate-500">Score</div></div>' +
             '<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3"><div class="text-xl font-extrabold text-emerald-700">' + (pctVal != null ? esc(pctVal) + '%' : '—') + '</div><div class="text-[11px] font-bold text-slate-500">Percentage</div></div>' +
             '<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-sm font-extrabold text-slate-900">' + cCount + ' / ' + wCount + ' / ' + sCount + '</div><div class="text-[11px] font-bold text-slate-500">Correct / Wrong / Skip</div></div>' +
             '<div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-sm font-extrabold text-slate-900">' + (timeSec ? fmtTime(timeSec) : '—') + '</div><div class="text-[11px] font-bold text-slate-500">Time Taken</div></div>' +
@@ -2193,7 +2208,7 @@
         '</button>' +
       '</div>';
     }
-    return '<div class="max-w-3xl mx-auto space-y-5"><div class="' + card + ' p-7 text-center"><div class="text-4xl mb-2">✓</div><h1 class="text-2xl font-extrabold text-slate-900">Exam submitted</h1><p class="text-sm text-slate-500 mt-1">' + (r.auto_submitted ? 'Your time ended and the exam was submitted automatically.' : 'Your answers have been submitted successfully.') + '</p><div class="text-4xl font-extrabold text-[#2F5A40] mt-5">' + esc(r.score) + '</div><div class="text-xs text-slate-500">Score</div><div class="grid grid-cols-3 gap-3 mt-6"><div class="bg-emerald-50 rounded-xl p-3"><b class="text-xl text-emerald-700">' + (r.correct_count || 0) + '</b><div class="text-xs text-slate-500">Correct</div></div><div class="bg-rose-50 rounded-xl p-3"><b class="text-xl text-rose-700">' + (r.wrong_count || 0) + '</b><div class="text-xs text-slate-500">Wrong</div></div><div class="bg-slate-100 rounded-xl p-3"><b class="text-xl text-slate-700">' + (r.skipped_count || 0) + '</b><div class="text-xs text-slate-500">Skipped</div></div></div><div class="text-sm font-bold mt-4">' + esc(r.percentage) + '%</div></div>' + review + '<div class="flex flex-wrap items-center gap-3">' + goMyResultsBtn + backBtn + '</div></div>';
+    return '<div class="max-w-3xl mx-auto space-y-5"><div class="' + card + ' p-7 text-center"><div class="text-4xl mb-2">✓</div><h1 class="text-2xl font-extrabold text-slate-900">Exam submitted</h1><p class="text-sm text-slate-500 mt-1">' + (r.auto_submitted ? 'Your time ended and the exam was submitted automatically.' : 'Your answers have been submitted successfully.') + '</p><div class="text-4xl font-extrabold text-[#C81E3A] mt-5">' + esc(r.score) + '</div><div class="text-xs text-slate-500">Score</div><div class="grid grid-cols-3 gap-3 mt-6"><div class="bg-emerald-50 rounded-xl p-3"><b class="text-xl text-emerald-700">' + (r.correct_count || 0) + '</b><div class="text-xs text-slate-500">Correct</div></div><div class="bg-rose-50 rounded-xl p-3"><b class="text-xl text-rose-700">' + (r.wrong_count || 0) + '</b><div class="text-xs text-slate-500">Wrong</div></div><div class="bg-slate-100 rounded-xl p-3"><b class="text-xl text-slate-700">' + (r.skipped_count || 0) + '</b><div class="text-xs text-slate-500">Skipped</div></div></div><div class="text-sm font-bold mt-4">' + esc(r.percentage) + '%</div></div>' + review + '<div class="flex flex-wrap items-center gap-3">' + goMyResultsBtn + backBtn + '</div></div>';
   }
 
   function render() {
@@ -2359,9 +2374,9 @@
       var loadCopy = getPdfLoadingCopy();
       if (host) {
         host.innerHTML = '<div id="pdfx-loading-card" class="my-10 mx-auto max-w-md bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center space-y-3">' +
-          '<div class="w-9 h-9 mx-auto rounded-full border-[3px] border-[#E4EBDD] border-t-[#1F3D2B] animate-spin"></div>' +
+          '<div class="w-9 h-9 mx-auto rounded-full border-[3px] border-[#FCECEF] border-t-[#C81E3A] animate-spin"></div>' +
           '<div id="pdfx-load-title" class="text-sm font-extrabold text-slate-900">' + esc(loadCopy.title) + '</div>' +
-          '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-load-bar" class="h-full bg-[#1F3D2B] transition-all duration-150" style="width:' + loadCopy.barWidth + '%"></div></div>' +
+          '<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div id="pdfx-load-bar" class="h-full bg-[#C81E3A] transition-all duration-150" style="width:' + loadCopy.barWidth + '%"></div></div>' +
           '<div id="pdfx-load-sub" class="text-xs font-medium text-slate-500">' + esc(loadCopy.sub) + '</div>' +
         '</div>';
       }

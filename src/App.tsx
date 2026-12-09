@@ -12,8 +12,10 @@ import { Navbar } from './components/Navbar';
 import { ScheduleSection } from './components/ScheduleSection';
 import { SeminarsSection } from './components/SeminarsSection';
 import { ScheduleClassItem } from './config/siteContent';
+import { useSiteSettings } from './hooks/useSiteSettings';
 
 export default function App() {
+  const siteSettings = useSiteSettings();
   const [enrollOpen, setEnrollOpen] = useState(false);
   const [selectedCenter, setSelectedCenter] = useState<ScheduleClassItem['id'] | undefined>(
     undefined
@@ -31,17 +33,42 @@ export default function App() {
       <Navbar />
 
       <main className="flex-1">
-        <HeroSection onRegisterClick={openEnrollModal} />
-        <AboutSection onEnrollClick={() => openEnrollModal()} />
-        <SeminarsSection onRegisterClick={() => openEnrollModal()} />
-        <ScheduleSection onSelectCenter={(id) => openEnrollModal(id)} />
+        <HeroSection
+          examYear={siteSettings.examYear}
+          batchSuffix={siteSettings.batchSuffix}
+          schedules={siteSettings.schedules}
+          onRegisterClick={openEnrollModal}
+        />
+        <AboutSection
+          examYear={siteSettings.examYear}
+          batchSuffix={siteSettings.batchSuffix}
+          onEnrollClick={() => openEnrollModal()}
+        />
+        <SeminarsSection
+          examYear={siteSettings.examYear}
+          batchSuffix={siteSettings.batchSuffix}
+          onRegisterClick={() => openEnrollModal()}
+        />
+        <ScheduleSection
+          examYear={siteSettings.examYear}
+          batchSuffix={siteSettings.batchSuffix}
+          schedules={siteSettings.schedules}
+          onSelectCenter={(id) => openEnrollModal(id)}
+        />
       </main>
 
-      <Footer />
+      <Footer
+        examYear={siteSettings.examYear}
+        batchSuffix={siteSettings.batchSuffix}
+        schedules={siteSettings.schedules}
+      />
 
       <EnrollModal
         isOpen={enrollOpen}
         initialCenterId={selectedCenter}
+        examYear={siteSettings.examYear}
+        batchSuffix={siteSettings.batchSuffix}
+        schedules={siteSettings.schedules}
         onClose={() => setEnrollOpen(false)}
       />
     </div>

@@ -1,20 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Phone, X } from 'lucide-react';
-import { CLASS_SCHEDULES, ScheduleClassItem, SITE_BRAND } from '../config/siteContent';
+import { ScheduleClassItem, SITE_BRAND } from '../config/siteContent';
 
 interface EnrollModalProps {
   isOpen: boolean;
   initialCenterId?: ScheduleClassItem['id'];
+  examYear: string;
+  batchSuffix: string;
+  schedules: ScheduleClassItem[];
   onClose: () => void;
 }
 
 export const EnrollModal: React.FC<EnrollModalProps> = ({
   isOpen,
   initialCenterId,
+  examYear,
+  batchSuffix,
+  schedules,
   onClose,
 }) => {
   const [selectedCenter, setSelectedCenter] = useState<ScheduleClassItem['id']>(
-    initialCenterId ?? 'insitha-panadura'
+    initialCenterId ?? schedules[0]?.id ?? 'insitha-panadura'
   );
   const [studentName, setStudentName] = useState('');
   const [phone, setPhone] = useState('');
@@ -25,8 +31,10 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({
   useEffect(() => {
     if (initialCenterId) {
       setSelectedCenter(initialCenterId);
+    } else if (!schedules.some((c) => c.id === selectedCenter) && schedules[0]) {
+      setSelectedCenter(schedules[0].id);
     }
-  }, [initialCenterId]);
+  }, [initialCenterId, schedules, selectedCenter]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -41,7 +49,7 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({
   if (!isOpen) return null;
 
   const selectedCenterObj =
-    CLASS_SCHEDULES.find((c) => c.id === selectedCenter) ?? CLASS_SCHEDULES[0];
+    schedules.find((c) => c.id === selectedCenter) ?? schedules[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,7 +99,7 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({
         {!submitted ? (
           <>
             <p className="text-[11px] font-bold tracking-[0.14em] text-[#C81E3A] uppercase">
-              2028 A/L ACCOUNTING ADMISSION
+              {examYear} {batchSuffix} ACCOUNTING ADMISSION
             </p>
             <h2
               id="enroll-modal-title"
@@ -109,8 +117,8 @@ export const EnrollModal: React.FC<EnrollModalProps> = ({
                   Select Class Center
                 </span>
                 <div className="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {CLASS_SCHEDULES.map((cls) => {
-                    const active = selectedCenter === cls.id;
+                  {schedules.map((cls) => {
+                    const active = selectedCenterObj?.id === cls.id;
                     return (
                       <button
                         key={cls.id}

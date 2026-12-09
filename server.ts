@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Busboy from 'busboy';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
-import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { createClient } from '@supabase/supabase-js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -14,6 +14,18 @@ const __dirname = path.dirname(__filename);
 
 const PORT = 3000;
 const MAX_PDF_BYTES = 10 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_FOLDERS = new Set(['exam-pdfs', 'lecturer-images', 'portal-images', 'uploads']);
+const SAFE_KEY_RE = /^(exam-pdfs|lecturer-images|portal-images|uploads)\/[a-zA-Z0-9._-]+$/;
+const SAFE_EXT_MIME: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+};
+
 const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://ambzljoujgrubdzydyhs.supabase.co').replace(/\/+$/, '');
 const SUPABASE_PUBLISHABLE_KEY =
   process.env.SUPABASE_ANON_KEY ||
@@ -21,24 +33,67 @@ const SUPABASE_PUBLISHABLE_KEY =
   'sb_publishable_OpNR3OJm2-tl1zu1J8ZzuQ_PXWrXvQz';
 
 interface R2Config {
+  accountId: string;
   accessKeyId: string;
   secretAccessKey: string;
   endpoint: string;
   bucketName: string;
   publicUrl: string;
+  publicBases: string[];
+}
+
+interface DetectedMedia {
+  kind: 'pdf' | 'image';
+  ext: string;
+  contentType: string;
+  maxBytes: number;
+}
+
+function isDisallowedEndpointHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (!host) return true;
+  if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '0.0.0.0') return true;
+  if (host.startsWith('169.254.') || host.startsWith('10.') || host.startsWith('192.168.')) return true;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) return true;
+  return false;
+}
+
+function getSafeR2PublicUrl(): string {
+  const raw = (process.env.R2_PUBLIC_URL || process.env.VITE_R2_PUBLIC_URL || '')
+    .trim()
+    .replace(/\/+$/, '');
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return raw;
+    }
+  } catch {
+    return '';
+  }
+  return '';
 }
 
 function getR2Config(): R2Config {
+  const accountId = (process.env.R2_ACCOUNT_ID || '').trim();
   const accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
   const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
-  const endpoint = (process.env.R2_ENDPOINT || '').trim();
+  const explicitEndpoint = (process.env.R2_ENDPOINT || '').trim();
   const bucketName = (process.env.R2_BUCKET_NAME || '').trim();
-  const publicUrl = (process.env.R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const rawR2Public = (process.env.R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const rawVitePublic = (process.env.VITE_R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const publicUrl = rawR2Public || rawVitePublic;
+
+  if (accountId && !/^[a-zA-Z0-9_-]{8,64}$/.test(accountId)) {
+    throw new Error('R2_ACCOUNT_ID format is invalid.');
+  }
+
+  const endpoint = explicitEndpoint || (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
 
   const missing: string[] = [];
+  if (!endpoint) missing.push('R2_ACCOUNT_ID');
   if (!accessKeyId) missing.push('R2_ACCESS_KEY_ID');
   if (!secretAccessKey) missing.push('R2_SECRET_ACCESS_KEY');
-  if (!endpoint) missing.push('R2_ENDPOINT');
   if (!bucketName) missing.push('R2_BUCKET_NAME');
   if (!publicUrl) missing.push('R2_PUBLIC_URL');
 
@@ -59,9 +114,13 @@ function getR2Config(): R2Config {
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       throw new Error(`${name} must use http:// or https://.`);
     }
+    if (name === 'R2_ENDPOINT' && isDisallowedEndpointHost(parsed.hostname)) {
+      throw new Error('R2_ENDPOINT host is not allowed.');
+    }
   }
 
-  return { accessKeyId, secretAccessKey, endpoint, bucketName, publicUrl };
+  const publicBases = Array.from(new Set([rawR2Public, rawVitePublic].filter(Boolean)));
+  return { accountId, accessKeyId, secretAccessKey, endpoint, bucketName, publicUrl, publicBases };
 }
 
 function createR2Client(cfg: R2Config): S3Client {
@@ -127,37 +186,87 @@ async function requireAdmin(req: Request, res: Response, next: NextFunction): Pr
   }
 }
 
-function buildSafePdfKey(rawOriginalName: unknown): string {
+function detectSafeMediaType(buf: Buffer): DetectedMedia | null {
+  if (buf.length < 12) return null;
+  if (buf.subarray(0, 5).toString('ascii') === '%PDF-') {
+    return { kind: 'pdf', ext: '.pdf', contentType: 'application/pdf', maxBytes: MAX_PDF_BYTES };
+  }
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return { kind: 'image', ext: '.png', contentType: 'image/png', maxBytes: MAX_IMAGE_BYTES };
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return { kind: 'image', ext: '.jpg', contentType: 'image/jpeg', maxBytes: MAX_IMAGE_BYTES };
+  }
+  const gifSig = buf.subarray(0, 6).toString('ascii');
+  if (gifSig === 'GIF87a' || gifSig === 'GIF89a') {
+    return { kind: 'image', ext: '.gif', contentType: 'image/gif', maxBytes: MAX_IMAGE_BYTES };
+  }
+  if (
+    buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+    buf.subarray(8, 12).toString('ascii') === 'WEBP'
+  ) {
+    return { kind: 'image', ext: '.webp', contentType: 'image/webp', maxBytes: MAX_IMAGE_BYTES };
+  }
+  return null;
+}
+
+function resolveSafeFolder(rawFolder: unknown, mediaKind: 'pdf' | 'image'): string {
+  const candidate = typeof rawFolder === 'string' ? rawFolder.trim().toLowerCase() : '';
+  if (candidate && ALLOWED_FOLDERS.has(candidate)) {
+    if (mediaKind === 'pdf' && (candidate === 'exam-pdfs' || candidate === 'uploads')) {
+      return candidate;
+    }
+    if (
+      mediaKind === 'image' &&
+      (candidate === 'lecturer-images' || candidate === 'portal-images' || candidate === 'uploads')
+    ) {
+      return candidate;
+    }
+  }
+  return mediaKind === 'pdf' ? 'exam-pdfs' : 'portal-images';
+}
+
+function buildSafeObjectKey(rawOriginalName: unknown, folder: string, ext: string): string {
   let nameStr = typeof rawOriginalName === 'string' ? rawOriginalName : '';
   try {
     nameStr = decodeURIComponent(nameStr);
   } catch {
     // Keep raw string if malformed URI sequence
   }
-  const baseName = path.basename(nameStr).replace(/\.pdf$/i, '');
+  const baseName = path.basename(nameStr).replace(/\.[a-z0-9]+$/i, '');
   const safeStem = baseName
     .replace(/[^a-zA-Z0-9_-]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
   const rand = crypto.randomBytes(6).toString('hex');
-  const filePart = safeStem ? `${Date.now()}-${rand}-${safeStem}.pdf` : `${Date.now()}-${rand}.pdf`;
-  return `exam-pdfs/${filePart}`;
+  const filePart = safeStem ? `${Date.now()}-${rand}-${safeStem}${ext}` : `${Date.now()}-${rand}${ext}`;
+  return `${folder}/${filePart}`;
 }
 
 function extractSafeR2Key(
   rawKey: unknown,
   rawUrl: unknown,
-  publicBase: string
+  publicBases: string[]
 ): { key: string | null; externalSkipped: boolean } {
   let candidate = '';
   if (typeof rawKey === 'string' && rawKey.trim()) {
     candidate = rawKey.trim().replace(/^\/+/, '');
   } else if (typeof rawUrl === 'string' && rawUrl.trim()) {
     const trimmed = rawUrl.trim();
-    if (!trimmed.startsWith(`${publicBase}/`)) {
+    const matchedBase = publicBases.find((base) => trimmed.startsWith(`${base}/`));
+    if (!matchedBase) {
       return { key: null, externalSkipped: true };
     }
-    candidate = trimmed.slice(publicBase.length + 1).split('?')[0].split('#')[0];
+    candidate = trimmed.slice(matchedBase.length + 1).split('?')[0].split('#')[0];
   }
   try {
     candidate = decodeURIComponent(candidate);
@@ -167,13 +276,19 @@ function extractSafeR2Key(
   if (!candidate || candidate.includes('..')) {
     return { key: null, externalSkipped: false };
   }
-  if (!/^exam-pdfs\/[a-zA-Z0-9._-]+$/.test(candidate)) {
+  if (!SAFE_KEY_RE.test(candidate)) {
     return { key: null, externalSkipped: false };
   }
   return { key: candidate, externalSkipped: false };
 }
 
-function parseMultipartPdf(req: Request): Promise<{ buffer: Buffer; filename: string }> {
+function getSafeMimeForKey(key: string): string | null {
+  const lower = key.toLowerCase();
+  const match = lower.match(/\.[a-z0-9]+$/);
+  return match ? SAFE_EXT_MIME[match[0]] || null : null;
+}
+
+function parseMultipartMedia(req: Request): Promise<{ buffer: Buffer; filename: string; folder: string }> {
   return new Promise((resolve, reject) => {
     const busboy = Busboy({
       headers: req.headers,
@@ -184,9 +299,16 @@ function parseMultipartPdf(req: Request): Promise<{ buffer: Buffer; filename: st
     });
 
     const chunks: Buffer[] = [];
-    let filename = 'exam.pdf';
+    let filename = 'upload.bin';
+    let folder = '';
     let foundFile = false;
     let truncated = false;
+
+    busboy.on('field', (fieldname, val) => {
+      if (fieldname === 'folder' && typeof val === 'string') {
+        folder = val.trim();
+      }
+    });
 
     busboy.on('file', (fieldname, fileStream, info) => {
       if (fieldname !== 'file' || foundFile) {
@@ -208,14 +330,14 @@ function parseMultipartPdf(req: Request): Promise<{ buffer: Buffer; filename: st
     busboy.on('error', (err) => reject(err));
     busboy.on('finish', () => {
       if (truncated) {
-        reject(Object.assign(new Error('PDF exceeds the 10 MB limit.'), { status: 413 }));
+        reject(Object.assign(new Error('File exceeds the 10 MB limit.'), { status: 413 }));
         return;
       }
       if (!foundFile) {
-        reject(Object.assign(new Error('No PDF file found in multipart form field "file".'), { status: 400 }));
+        reject(Object.assign(new Error('No file found in multipart form field "file".'), { status: 400 }));
         return;
       }
-      resolve({ buffer: Buffer.concat(chunks), filename });
+      resolve({ buffer: Buffer.concat(chunks), filename, folder });
     });
 
     req.pipe(busboy);
@@ -227,69 +349,140 @@ async function startServer(): Promise<void> {
   const httpServer = http.createServer(app);
   app.disable('x-powered-by');
 
-  const rawPdfParser = express.raw({ type: 'application/pdf', limit: '11mb' });
+  const rawMediaParser = express.raw({
+    type: ['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'image/gif'],
+    limit: '11mb',
+  });
+
+  app.get('/api/r2/config', (_req: Request, res: Response) => {
+    const publicUrl = getSafeR2PublicUrl();
+    res.setHeader('Cache-Control', 'public, max-age=60');
+    res.json({
+      configured: Boolean(publicUrl),
+      publicUrl,
+    });
+  });
 
   app.post('/api/r2/upload', requireAdmin, async (req: Request, res: Response) => {
     try {
       const contentType = String(req.headers['content-type'] || '').toLowerCase();
-      let pdfBuffer: Buffer;
+      let fileBuffer: Buffer;
       let originalName: unknown = req.headers['x-file-name'];
+      let requestedFolder: unknown = req.headers['x-r2-folder'];
 
       if (contentType.includes('multipart/form-data')) {
-        const parsed = await parseMultipartPdf(req);
-        pdfBuffer = parsed.buffer;
+        const parsed = await parseMultipartMedia(req);
+        fileBuffer = parsed.buffer;
         originalName = parsed.filename || originalName;
-      } else if (contentType.includes('application/pdf')) {
+        if (parsed.folder) requestedFolder = parsed.folder;
+      } else if (
+        contentType.includes('application/pdf') ||
+        contentType.includes('image/png') ||
+        contentType.includes('image/jpeg') ||
+        contentType.includes('image/webp') ||
+        contentType.includes('image/gif')
+      ) {
         await new Promise<void>((resolve, reject) => {
-          rawPdfParser(req, res, (err) => (err ? reject(err) : resolve()));
+          rawMediaParser(req, res, (err) => (err ? reject(err) : resolve()));
         });
         if (!Buffer.isBuffer(req.body)) {
-          res.status(400).json({ error: 'Uploaded file is not a valid PDF.' });
+          res.status(400).json({ error: 'Uploaded file body is invalid.' });
           return;
         }
-        pdfBuffer = req.body;
+        fileBuffer = req.body;
       } else {
-        res.status(415).json({ error: 'Unsupported Content-Type. Expected multipart/form-data or application/pdf.' });
+        res.status(415).json({
+          error: 'Unsupported Content-Type. Expected multipart/form-data, application/pdf, or PNG/JPG/WEBP/GIF.',
+        });
         return;
       }
 
-      if (pdfBuffer.length < 100) {
+      const detected = detectSafeMediaType(fileBuffer);
+      if (!detected) {
+        res.status(400).json({
+          error: 'Unsupported or invalid file. Only PDF, PNG, JPG, WEBP, and GIF files are allowed.',
+        });
+        return;
+      }
+      if (detected.kind === 'pdf' && fileBuffer.length < 100) {
         res.status(400).json({ error: 'Uploaded file is not a valid PDF.' });
         return;
       }
-      if (pdfBuffer.length > MAX_PDF_BYTES) {
-        res.status(413).json({ error: 'PDF exceeds the 10 MB limit.' });
-        return;
-      }
-      if (pdfBuffer.subarray(0, 5).toString('ascii') !== '%PDF-') {
-        res.status(400).json({ error: 'File header is not a valid PDF.' });
+      if (fileBuffer.length > detected.maxBytes) {
+        const maxMb = Math.round(detected.maxBytes / (1024 * 1024));
+        res.status(413).json({ error: `File exceeds the ${maxMb} MB limit.` });
         return;
       }
 
       const cfg = getR2Config();
       const s3 = createR2Client(cfg);
-      const fileName = buildSafePdfKey(originalName);
+      const folder = resolveSafeFolder(requestedFolder, detected.kind);
+      const objectKey = buildSafeObjectKey(originalName, folder, detected.ext);
 
       await s3.send(
         new PutObjectCommand({
           Bucket: cfg.bucketName,
-          Key: fileName,
-          Body: pdfBuffer,
-          ContentType: 'application/pdf',
+          Key: objectKey,
+          Body: fileBuffer,
+          ContentType: detected.contentType,
           CacheControl: 'public, max-age=31536000, immutable',
         })
       );
 
-      const publicUrl = `${cfg.publicUrl}/${fileName}`;
+      const publicUrl = `${cfg.publicUrl}/${objectKey}`;
       res.json({
         publicUrl,
-        key: fileName,
-        size: pdfBuffer.length,
+        key: objectKey,
+        folder,
+        contentType: detected.contentType,
+        size: fileBuffer.length,
       });
     } catch (err) {
       const status = typeof (err as { status?: unknown })?.status === 'number' ? (err as { status: number }).status : 500;
       const message = err instanceof Error ? err.message : 'Cloudflare R2 upload failed.';
       res.status(status).json({ error: message });
+    }
+  });
+
+  app.get('/api/r2/object', async (req: Request, res: Response) => {
+    try {
+      const cfg = getR2Config();
+      const parsed = extractSafeR2Key(req.query?.key, null, cfg.publicBases);
+      if (!parsed.key) {
+        res.status(400).json({ error: 'Invalid or missing R2 object key.' });
+        return;
+      }
+      const safeMime = getSafeMimeForKey(parsed.key);
+      if (!safeMime) {
+        res.status(400).json({ error: 'Unsupported R2 file type.' });
+        return;
+      }
+
+      const s3 = createR2Client(cfg);
+      const obj = await s3.send(
+        new GetObjectCommand({
+          Bucket: cfg.bucketName,
+          Key: parsed.key,
+        })
+      );
+      if (!obj.Body) {
+        res.status(404).json({ error: 'Object not found.' });
+        return;
+      }
+      const bytes = await obj.Body.transformToByteArray();
+      res.setHeader('Content-Type', safeMime);
+      res.setHeader('Content-Length', String(bytes.byteLength));
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.status(200).send(Buffer.from(bytes));
+    } catch (err) {
+      const statusCode = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;
+      if (statusCode === 404 || (err instanceof Error && /NoSuchKey/i.test(err.name || err.message))) {
+        res.status(404).json({ error: 'Object not found.' });
+        return;
+      }
+      const message = err instanceof Error ? err.message : 'Cloudflare R2 fetch failed.';
+      res.status(500).json({ error: message });
     }
   });
 
@@ -306,13 +499,13 @@ async function startServer(): Promise<void> {
         };
         const rawKey = payload.key ?? req.query?.key;
         const rawUrl = payload.url ?? req.query?.url;
-        const parsed = extractSafeR2Key(rawKey, rawUrl, cfg.publicUrl);
+        const parsed = extractSafeR2Key(rawKey, rawUrl, cfg.publicBases);
         if (parsed.externalSkipped) {
           res.json({ ok: true, skipped: true, reason: 'URL does not belong to configured R2 public domain.' });
           return;
         }
         if (!parsed.key) {
-          res.status(400).json({ error: 'No matching R2 exam PDF key provided.' });
+          res.status(400).json({ error: 'No matching R2 object key provided.' });
           return;
         }
 
@@ -486,7 +679,7 @@ async function startServer(): Promise<void> {
           if (row.name && bday) {
             existingNameBirthdays.add(`${String(row.name).trim().toLowerCase()}|${bday}`);
           }
-          const smMatch = /^SM(\d{2})(\d+)$/.exec(sid);
+          const smMatch = /^JC(\d{2})(\d+)$/.exec(sid);
           if (smMatch) {
             const yy = smMatch[1];
             const tail = Number.parseInt(smMatch[2], 10);
@@ -517,7 +710,7 @@ async function startServer(): Promise<void> {
           let candidate = '';
           do {
             seq += 1;
-            candidate = `SM${yy}${String(seq).padStart(3, '0')}`;
+            candidate = `JC${yy}${String(seq).padStart(3, '0')}`;
           } while (existingIds.has(candidate) || reservedExplicitCodes.has(candidate));
           seqMaxByYy.set(yy, seq);
           return candidate;

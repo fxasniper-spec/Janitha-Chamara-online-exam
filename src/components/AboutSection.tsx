@@ -3,10 +3,16 @@ import { Award, BookOpenCheck, CheckCircle2, TrendingUp } from 'lucide-react';
 import { CREDENTIALS_LIST, SITE_BRAND } from '../config/siteContent';
 
 interface AboutSectionProps {
+  examYear: string;
+  batchSuffix: string;
   onEnrollClick: () => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onEnrollClick }) => {
+export const AboutSection: React.FC<AboutSectionProps> = ({
+  examYear,
+  batchSuffix,
+  onEnrollClick,
+}) => {
   return (
     <section id="about" aria-labelledby="about-heading" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
@@ -56,7 +62,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onEnrollClick }) => 
                 onClick={onEnrollClick}
                 className="rounded-full bg-[#102038] px-6 py-2.5 text-[13.5px] font-bold text-white transition-all hover:bg-[#C81E3A] cursor-pointer"
               >
-                Join 2028 A/L Batch
+                Join {examYear} {batchSuffix} Batch
               </button>
               <a
                 href={SITE_BRAND.portalHref}

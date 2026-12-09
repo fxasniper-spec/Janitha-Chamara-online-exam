@@ -1591,7 +1591,7 @@
     for (var k = 0; k < MAX_OPTIONS; k++) {
       opts += '<div class="flex items-start gap-2">' +
         '<span class="w-6 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-1">' + optionLabel(k) + '</span>' +
-        '<textarea data-pmx="opt" data-r="' + i + '" data-k="' + k + '" rows="2" placeholder="Option (' + optionLabel(k) + ')" class="pmx-ta flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm leading-relaxed outline-none focus:border-[#C9953A] resize-y">' + esc(r.options[k] || '') + '</textarea>' +
+        '<textarea data-pmx="opt" data-r="' + i + '" data-k="' + k + '" rows="2" placeholder="Option (' + optionLabel(k) + ')" class="pmx-ta flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm leading-relaxed outline-none focus:border-[#C81E3A] resize-y">' + esc(r.options[k] || '') + '</textarea>' +
       '</div>';
     }
     var sel = '<option value="-1">Add later</option>';
@@ -1599,21 +1599,21 @@
     return '<div id="pmx-row-' + i + '" class="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 space-y-2.5 shadow-sm">' +
       '<div class="flex flex-wrap items-center justify-between gap-2">' +
         '<div class="flex items-center gap-2">' +
-          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#1F3D2B] text-[#FBF7EC] text-xs font-extrabold">Q' + (i + 1) + '</span>' +
+          '<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#102038] text-white text-xs font-extrabold">Q' + (i + 1) + '</span>' +
           '<span id="pmx-issue-' + i + '" class="text-xs font-semibold text-rose-600"></span>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-2">' +
           '<label class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">Answer (optional):' +
-            '<select data-pmx="ans" data-r="' + i + '" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold bg-white outline-none focus:border-[#C9953A]">' + sel + '</select>' +
+            '<select data-pmx="ans" data-r="' + i + '" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-semibold bg-white outline-none focus:border-[#C81E3A]">' + sel + '</select>' +
           '</label>' +
           '<label class="text-[11px] font-semibold text-slate-500 flex items-center gap-1">Marks:' +
-            '<input data-pmx="marks" data-r="' + i + '" type="number" min="1" max="100" value="' + esc(r.marks) + '" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-xs outline-none focus:border-[#C9953A]" />' +
+            '<input data-pmx="marks" data-r="' + i + '" type="number" min="1" max="100" value="' + esc(r.marks) + '" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-xs outline-none focus:border-[#C81E3A]" />' +
           '</label>' +
           '<button type="button" data-pmx="del" data-r="' + i + '" title="Remove question" class="px-2 py-1 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50">✕ Remove</button>' +
         '</div>' +
       '</div>' +
       '<div>' +
-        '<textarea data-pmx="text" data-r="' + i + '" rows="3" placeholder="Question prompt…" class="pmx-ta w-full px-3 py-2 rounded-xl border border-slate-200 text-sm leading-relaxed outline-none focus:border-[#C9953A] resize-y">' + esc(r.text) + '</textarea>' +
+        '<textarea data-pmx="text" data-r="' + i + '" rows="3" placeholder="Question prompt…" class="pmx-ta w-full px-3 py-2 rounded-xl border border-slate-200 text-sm leading-relaxed outline-none focus:border-[#C81E3A] resize-y">' + esc(r.text) + '</textarea>' +
       '</div>' +
       '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">' + opts + '</div>' +
     '</div>';
@@ -1627,7 +1627,7 @@
       actionBtn = '<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-[11px] font-bold">✓ Legacy → Unicode Applied (NFC)</span>' +
         '<button type="button" data-pmx="undolegacy" class="px-3 py-1.5 rounded-lg border border-amber-400 bg-white hover:bg-amber-50 text-amber-900 text-xs font-bold">Undo (Use Original Text)</button>';
     } else if (hasRowsOrText && !S.legacyConverted) {
-      actionBtn = '<button type="button" data-pmx="convertlegacy" class="px-3 py-1.5 rounded-lg bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC] text-xs font-bold shadow-sm">Convert Legacy Sinhala → Unicode (FM Assist)</button>';
+      actionBtn = '<button type="button" data-pmx="convertlegacy" class="px-3 py-1.5 rounded-lg bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold shadow-sm">Convert Legacy Sinhala → Unicode (FM Assist)</button>';
     }
 
     var titleText = S.legacyConverted
@@ -1662,7 +1662,7 @@
         S.rows.map(rowHtml).join('') + '</div>'
       : '<div class="rounded-xl border-2 border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">Upload a typed MCQ PDF (or a question CSV) to preview and edit extracted questions here.</div>';
 
-    var busy = S.busy ? '<div id="pmx-progress" class="text-xs font-semibold text-[#2F5A40] mt-2">Working…</div>' : '<div id="pmx-progress" class="text-xs font-semibold text-[#2F5A40] mt-2"></div>';
+    var busy = S.busy ? '<div id="pmx-progress" class="text-xs font-semibold text-[#C81E3A] mt-2">Working…</div>' : '<div id="pmx-progress" class="text-xs font-semibold text-[#C81E3A] mt-2"></div>';
     var html =
       '<div class="bg-white rounded-2xl max-w-6xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[92vh] overflow-y-auto">' +
         '<div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">' +
@@ -1671,13 +1671,13 @@
           '<button type="button" data-pmx="close" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 text-lg leading-none">✕</button>' +
         '</div>' +
         '<div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">' +
-          '<div class="rounded-xl border border-slate-200 p-3 bg-[#FBF7EC]"><div class="text-xs font-bold text-[#1F3D2B] mb-1.5">1. Upload PDF &amp; Auto-Extract Questions</div>' +
+          '<div class="rounded-xl border border-[#F5C2CB] p-3 bg-[#FFF8F9]"><div class="text-xs font-bold text-[#102038] mb-1.5">1. Upload PDF &amp; Auto-Extract Questions</div>' +
             '<input type="file" id="pmx-pdf" accept="application/pdf,.pdf" data-pmx="pdf" class="w-full text-xs" /></div>' +
-          '<div class="rounded-xl border border-slate-200 p-3"><div class="text-xs font-bold text-[#1F3D2B] mb-1.5">…or load a question CSV (UTF-8)</div>' +
+          '<div class="rounded-xl border border-slate-200 p-3"><div class="text-xs font-bold text-[#102038] mb-1.5">…or load a question CSV (UTF-8)</div>' +
             '<input type="file" id="pmx-csv" accept=".csv,text/csv" data-pmx="csv" class="w-full text-xs" />' +
-            '<button type="button" data-pmx="sample" class="mt-1.5 text-[11px] font-bold text-[#2F5A40] underline">Download sample CSV template</button>' +
+            '<button type="button" data-pmx="sample" class="mt-1.5 text-[11px] font-bold text-[#C81E3A] underline">Download sample CSV template</button>' +
             '<p class="mt-1.5 text-[11px] text-slate-600 leading-snug">Use <code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-[10px]">**word**</code> inside a CSV cell to show bold text (e.g., <code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-[10px]">**මහාධිකරණයේදී**</code>).</p></div>' +
-          '<div class="rounded-xl border border-slate-200 p-3"><div class="text-xs font-bold text-[#1F3D2B] mb-1.5">Defaults &amp; optional answer key</div>' +
+          '<div class="rounded-xl border border-slate-200 p-3"><div class="text-xs font-bold text-[#102038] mb-1.5">Defaults &amp; optional answer key</div>' +
             '<div class="flex items-center gap-2"><label class="text-[11px] font-semibold text-slate-600">Marks for all</label>' +
             '<input type="number" id="pmx-defmarks" min="1" max="100" value="' + esc(S.defaultMarks) + '" class="w-16 px-2 py-1 rounded-lg border border-slate-200 text-xs" />' +
             '<button type="button" data-pmx="applymarks" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-bold">Apply</button></div>' +
@@ -1694,8 +1694,8 @@
         '<div id="pmx-rawbox" class="hidden mt-2"><textarea readonly rows="8" class="pmx-ta w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono bg-slate-50">' + esc(S.rawText) + '</textarea></div>' +
         '<div class="pt-4 mt-4 flex flex-wrap justify-end gap-2.5 border-t border-slate-100">' +
           '<button type="button" data-pmx="close" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Close</button>' +
-          '<button type="button" data-pmx="download" ' + (S.rows.length ? '' : 'disabled ') + 'class="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#2F5A40] text-[#1F3D2B] hover:bg-[#F3EEDC] disabled:opacity-40">Download CSV (UTF-8)</button>' +
-          '<button type="button" id="pmx-import-btn" data-pmx="import" ' + (S.rows.length ? '' : 'disabled ') + 'class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC] shadow-sm disabled:opacity-40">Import Questions to Exam</button>' +
+          '<button type="button" data-pmx="download" ' + (S.rows.length ? '' : 'disabled ') + 'class="px-4 py-2.5 rounded-xl text-sm font-bold border border-[#102038]/25 text-[#102038] hover:bg-[#FFF8F9] disabled:opacity-40">Download CSV (UTF-8)</button>' +
+          '<button type="button" id="pmx-import-btn" data-pmx="import" ' + (S.rows.length ? '' : 'disabled ') + 'class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#C81E3A] hover:bg-[#9E142B] text-white shadow-sm disabled:opacity-40">Import Questions to Exam</button>' +
         '</div>' +
       '</div>';
     if (typeof openCustomModal === 'function') openCustomModal(html);

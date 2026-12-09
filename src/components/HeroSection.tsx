@@ -8,10 +8,18 @@ import {
 } from '../config/siteContent';
 
 interface HeroSectionProps {
+  examYear: string;
+  batchSuffix: string;
+  schedules: ScheduleClassItem[];
   onRegisterClick: (preselectedCenterId?: ScheduleClassItem['id']) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  examYear,
+  batchSuffix,
+  schedules,
+  onRegisterClick,
+}) => {
   const [imgSrc, setImgSrc] = useState<string>(HERO_ASSETS.lecturerPhoto);
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -22,6 +30,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
     }
     setImgFailed(true);
   };
+
+  const heroGridCols =
+    schedules.length === 1
+      ? 'grid-cols-1 max-w-[260px]'
+      : schedules.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2'
+        : 'grid-cols-1 sm:grid-cols-3';
 
   return (
     <section
@@ -53,8 +68,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
             className="mt-4 font-extrabold tracking-[-0.028em] leading-[0.98]"
           >
             <span className="block text-[42px] sm:text-[56px] xl:text-[64px]">
-              <span className="text-[#102038]">{SITE_BRAND.headlinePrefix}</span>{' '}
-              <span className="text-[#C81E3A]">{SITE_BRAND.headlineAccent}</span>
+              <span className="text-[#102038]">{examYear}</span>{' '}
+              <span className="text-[#C81E3A]">{batchSuffix}</span>
             </span>
             <span className="mt-0.5 block text-[40px] sm:text-[54px] xl:text-[62px] text-[#C81E3A]">
               {SITE_BRAND.headlineSubject}
@@ -76,9 +91,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
             </p>
           </div>
 
-          {/* Three Side-by-Side Clean Schedule Cards */}
-          <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-            {CLASS_SCHEDULES.map((item) => (
+          {/* Side-by-Side Clean Schedule Cards */}
+          <div className={`mt-5 sm:mt-6 grid ${heroGridCols} gap-2.5 sm:gap-3`}>
+            {schedules.map((item) => (
               <button
                 key={item.id}
                 type="button"
@@ -137,14 +152,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Curved Crimson/Navy Accents, Faded 2028 Typography, Charts & Lecturer Cutout */}
+        {/* RIGHT COLUMN: Curved Crimson/Navy Accents, Faded Exam Year Typography, Charts & Lecturer Cutout */}
         <div className="relative z-10 w-full lg:w-[46%] min-h-[390px] sm:min-h-[470px] lg:min-h-[590px] xl:min-h-[620px] flex items-end justify-center lg:justify-end">
           {/* Decorative Curved Crimson & Navy Swooshes + Subtle Accounting Charts */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-visible">
-            {/* Large Faded Background Typography ("2028" & "ACCOUNTING") behind the lecturer */}
+            {/* Large Faded Background Typography (Dynamic Exam Year & "ACCOUNTING") behind the lecturer */}
             <div className="absolute inset-x-0 top-[7%] sm:top-[9%] lg:top-[11%] flex flex-col items-center lg:items-end lg:pr-2 select-none">
               <span className="block text-[96px] sm:text-[138px] lg:text-[152px] xl:text-[172px] font-extrabold leading-[0.82] tracking-[-0.04em] bg-gradient-to-b from-[#C81E3A]/45 via-[#C81E3A]/35 to-[#C81E3A]/15 bg-clip-text text-transparent">
-                2028
+                {examYear}
               </span>
               <span className="mt-1 block text-[30px] sm:text-[42px] lg:text-[46px] xl:text-[52px] font-extrabold leading-none tracking-[0.02em] text-[#102038]/80">
                 ACCOUNTING

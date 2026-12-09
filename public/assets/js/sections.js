@@ -9,9 +9,9 @@
     whatsappNumber: shared.whatsappNumber || '',
     whatsappMessage: shared.whatsappMessage || 'ආයුබෝවන්, මාර්ගගත පන්ති සහ විභාග පද්ධතිය පිළිබඳ විමසීමට කැමැත්තෙමි.',
     contact: {
-      phone: shared.phone || '07X XXX XXXX',
+      phone: shared.phone || '076 7133 770 | 071 763 3770',
       email: shared.email || '',
-      location: shared.location || 'ආයතනය 01 · ආයතනය 02 · දිවයින පුරා මාර්ගගත පන්ති'
+      location: shared.location || 'Insitha - Panadura · Ryder - Thalpitiya · Online Islandwide'
     },
     social: {
       facebook: shared.facebookUrl || '',

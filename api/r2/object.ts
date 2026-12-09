@@ -1,4 +1,4 @@
-import { S3Client, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://ambzljoujgrubdzydyhs.supabase.co').replace(/\/+$/, '');
 const SUPABASE_PUBLISHABLE_KEY =
@@ -6,25 +6,55 @@ const SUPABASE_PUBLISHABLE_KEY =
   process.env.SUPABASE_PUBLISHABLE_KEY ||
   'sb_publishable_OpNR3OJm2-tl1zu1J8ZzuQ_PXWrXvQz';
 
+const SAFE_KEY_RE = /^(exam-pdfs|lecturer-images|portal-images|uploads)\/[a-zA-Z0-9._-]+$/;
+const SAFE_EXT_MIME: Record<string, string> = {
+  '.pdf': 'application/pdf',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
+};
+
 interface R2Config {
+  accountId: string;
   accessKeyId: string;
   secretAccessKey: string;
   endpoint: string;
   bucketName: string;
   publicUrl: string;
+  publicBases: string[];
+}
+
+function isDisallowedEndpointHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (!host) return true;
+  if (host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '0.0.0.0') return true;
+  if (host.startsWith('169.254.') || host.startsWith('10.') || host.startsWith('192.168.')) return true;
+  if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) return true;
+  return false;
 }
 
 function getR2Config(): R2Config {
+  const accountId = (process.env.R2_ACCOUNT_ID || '').trim();
   const accessKeyId = (process.env.R2_ACCESS_KEY_ID || '').trim();
   const secretAccessKey = (process.env.R2_SECRET_ACCESS_KEY || '').trim();
-  const endpoint = (process.env.R2_ENDPOINT || '').trim();
+  const explicitEndpoint = (process.env.R2_ENDPOINT || '').trim();
   const bucketName = (process.env.R2_BUCKET_NAME || '').trim();
-  const publicUrl = (process.env.R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const rawR2Public = (process.env.R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const rawVitePublic = (process.env.VITE_R2_PUBLIC_URL || '').trim().replace(/\/+$/, '');
+  const publicUrl = rawR2Public || rawVitePublic;
+
+  if (accountId && !/^[a-zA-Z0-9_-]{8,64}$/.test(accountId)) {
+    throw new Error('R2_ACCOUNT_ID format is invalid.');
+  }
+
+  const endpoint = explicitEndpoint || (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
 
   const missing: string[] = [];
+  if (!endpoint) missing.push('R2_ACCOUNT_ID');
   if (!accessKeyId) missing.push('R2_ACCESS_KEY_ID');
   if (!secretAccessKey) missing.push('R2_SECRET_ACCESS_KEY');
-  if (!endpoint) missing.push('R2_ENDPOINT');
   if (!bucketName) missing.push('R2_BUCKET_NAME');
   if (!publicUrl) missing.push('R2_PUBLIC_URL');
 
@@ -45,12 +75,18 @@ function getR2Config(): R2Config {
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       throw new Error(`${name} must use http:// or https://.`);
     }
+    if (name === 'R2_ENDPOINT' && isDisallowedEndpointHost(parsed.hostname)) {
+      throw new Error('R2_ENDPOINT host is not allowed.');
+    }
   }
 
-  return { accessKeyId, secretAccessKey, endpoint, bucketName, publicUrl };
+  const publicBases = Array.from(new Set([rawR2Public, rawVitePublic].filter(Boolean)));
+  return { accountId, accessKeyId, secretAccessKey, endpoint, bucketName, publicUrl, publicBases };
 }
 
-async function verifyAdminToken(authHeader: string | null): Promise<{ ok: true; userId: string } | { ok: false; status: number; error: string }> {
+async function verifyAdminToken(
+  authHeader: string | null
+): Promise<{ ok: true; userId: string } | { ok: false; status: number; error: string }> {
   const match = (authHeader || '').match(/^Bearer\s+(.+)$/i);
   const token = match ? match[1].trim() : '';
   if (!token) {
@@ -98,17 +134,18 @@ async function verifyAdminToken(authHeader: string | null): Promise<{ ok: true; 
 function extractSafeR2Key(
   rawKey: unknown,
   rawUrl: unknown,
-  publicBase: string
+  publicBases: string[]
 ): { key: string | null; externalSkipped: boolean } {
   let candidate = '';
   if (typeof rawKey === 'string' && rawKey.trim()) {
     candidate = rawKey.trim().replace(/^\/+/, '');
   } else if (typeof rawUrl === 'string' && rawUrl.trim()) {
     const trimmed = rawUrl.trim();
-    if (!trimmed.startsWith(`${publicBase}/`)) {
+    const matchedBase = publicBases.find((base) => trimmed.startsWith(`${base}/`));
+    if (!matchedBase) {
       return { key: null, externalSkipped: true };
     }
-    candidate = trimmed.slice(publicBase.length + 1).split('?')[0].split('#')[0];
+    candidate = trimmed.slice(matchedBase.length + 1).split('?')[0].split('#')[0];
   }
   try {
     candidate = decodeURIComponent(candidate);
@@ -118,10 +155,70 @@ function extractSafeR2Key(
   if (!candidate || candidate.includes('..')) {
     return { key: null, externalSkipped: false };
   }
-  if (!/^exam-pdfs\/[a-zA-Z0-9._-]+$/.test(candidate)) {
+  if (!SAFE_KEY_RE.test(candidate)) {
     return { key: null, externalSkipped: false };
   }
   return { key: candidate, externalSkipped: false };
+}
+
+function getSafeMimeForKey(key: string): string | null {
+  const lower = key.toLowerCase();
+  const match = lower.match(/\.[a-z0-9]+$/);
+  return match ? SAFE_EXT_MIME[match[0]] || null : null;
+}
+
+export async function GET(request: Request): Promise<Response> {
+  try {
+    const cfg = getR2Config();
+    const reqUrl = new URL(request.url);
+    const rawKey = reqUrl.searchParams.get('key');
+    const parsed = extractSafeR2Key(rawKey, null, cfg.publicBases);
+    if (!parsed.key) {
+      return Response.json({ error: 'Invalid or missing R2 object key.' }, { status: 400 });
+    }
+    const safeMime = getSafeMimeForKey(parsed.key);
+    if (!safeMime) {
+      return Response.json({ error: 'Unsupported R2 file type.' }, { status: 400 });
+    }
+
+    const s3 = new S3Client({
+      region: 'auto',
+      endpoint: cfg.endpoint,
+      credentials: {
+        accessKeyId: cfg.accessKeyId,
+        secretAccessKey: cfg.secretAccessKey,
+      },
+    });
+
+    const obj = await s3.send(
+      new GetObjectCommand({
+        Bucket: cfg.bucketName,
+        Key: parsed.key,
+      })
+    );
+
+    if (!obj.Body) {
+      return Response.json({ error: 'Object not found.' }, { status: 404 });
+    }
+
+    const bytes = await obj.Body.transformToByteArray();
+    return new Response(Buffer.from(bytes), {
+      status: 200,
+      headers: {
+        'Content-Type': safeMime,
+        'Content-Length': String(bytes.byteLength),
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
+  } catch (err) {
+    const statusCode = (err as { $metadata?: { httpStatusCode?: number } })?.$metadata?.httpStatusCode;
+    if (statusCode === 404 || (err instanceof Error && /NoSuchKey/i.test(err.name || err.message))) {
+      return Response.json({ error: 'Object not found.' }, { status: 404 });
+    }
+    const message = err instanceof Error ? err.message : 'Cloudflare R2 fetch failed.';
+    return Response.json({ error: message }, { status: 500 });
+  }
 }
 
 export async function DELETE(request: Request): Promise<Response> {
@@ -139,7 +236,7 @@ export async function DELETE(request: Request): Promise<Response> {
     };
     const rawKey = body?.key ?? reqUrl.searchParams.get('key');
     const rawPdfUrl = body?.url ?? reqUrl.searchParams.get('url');
-    const parsed = extractSafeR2Key(rawKey, rawPdfUrl, cfg.publicUrl);
+    const parsed = extractSafeR2Key(rawKey, rawPdfUrl, cfg.publicBases);
 
     if (parsed.externalSkipped) {
       return Response.json(
@@ -148,7 +245,7 @@ export async function DELETE(request: Request): Promise<Response> {
       );
     }
     if (!parsed.key) {
-      return Response.json({ error: 'No matching R2 exam PDF key provided.' }, { status: 400 });
+      return Response.json({ error: 'No matching R2 object key provided.' }, { status: 400 });
     }
 
     const s3 = new S3Client({

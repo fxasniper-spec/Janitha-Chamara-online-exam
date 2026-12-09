@@ -3,8 +3,10 @@
  * for Janitha Chamara — 2028 A/L Accounting.
  */
 
+import { VITE_R2_PUBLIC_URL, resolveR2MediaUrl } from './r2Media';
+
 export interface ScheduleClassItem {
-  id: 'insitha-panadura' | 'ryder-thalpitiya' | 'online-islandwide';
+  id: string;
   title: string;
   sinhalaTime: string;
   englishTime: string;
@@ -29,15 +31,17 @@ export interface SeminarTrackItem {
   highlights: string[];
 }
 
+export const R2_MEDIA_BASE_URL = VITE_R2_PUBLIC_URL;
+export { resolveR2MediaUrl };
+
 export const HERO_ASSETS = {
   /**
    * HERO LECTURER PHOTO ASSET
-   * Swap the file at `/public/assets/janitha-hero-lecturer.png` or update
-   * `lecturerPhoto` below to replace the lecturer photo cleanly.
-   * Transparent PNG cutout works best so the curved accents and faded "2028 ACCOUNTING"
-   * background typography appear cleanly behind the lecturer.
+   * Swap the file at `/public/assets/janitha-hero-lecturer.png` or upload
+   * to Cloudflare R2 (`lecturer-images/...`) and set `VITE_R2_PUBLIC_URL`.
    */
   lecturerPhoto: './assets/janitha-hero-lecturer.png',
+  lecturerR2Key: 'lecturer-images/janitha-hero-lecturer.png',
   lecturerFallbackPhoto: './assets/aistudio/IMG_3541_bc8377ba.png',
   lecturerAlt: 'Janitha Chamara — A/L Accounting Lecturer sitting in red polo shirt',
 } as const;

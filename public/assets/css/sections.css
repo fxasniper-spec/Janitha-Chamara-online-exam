@@ -16,8 +16,8 @@
 .lp-section--cream {
   background-color: var(--cream);
   background-image:
-    linear-gradient(rgba(31, 61, 43, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31, 61, 43, 0.028) 1px, transparent 1px);
+    linear-gradient(rgba(16, 32, 56, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 32, 56, 0.028) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
@@ -31,7 +31,7 @@
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(rgba(31, 61, 43, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(16, 32, 56, 0.05) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .lp-btn-card:hover {
-  background-color: #D6A144;
+  background-color: #9E142B;
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
@@ -218,9 +218,9 @@
   bottom: 0;
   height: 82%;
   border-radius: 28px;
-  background-color: #F3EEDC;
-  border: 1px solid rgba(31, 61, 43, 0.12);
-  box-shadow: 0 20px 50px rgba(30, 60, 40, 0.12);
+  background-color: #FCECEF;
+  border: 1px solid rgba(16, 32, 56, 0.12);
+  box-shadow: 0 20px 50px rgba(16, 32, 56, 0.12);
   z-index: 0;
 }
 
@@ -260,7 +260,7 @@
   transform: translateX(-27%);
   -webkit-clip-path: url(#teacher-sticker-clip);
   clip-path: url(#teacher-sticker-clip);
-  filter: drop-shadow(0 18px 30px rgba(30, 60, 40, 0.18));
+  filter: drop-shadow(0 18px 30px rgba(16, 32, 56, 0.18));
 }
 
 .about-photo.is-fallback {
@@ -283,7 +283,7 @@
   background-color: var(--deep-green);
   color: var(--cream);
   border: 2px solid var(--white);
-  box-shadow: 0 14px 30px rgba(31, 61, 43, 0.28);
+  box-shadow: 0 14px 30px rgba(16, 32, 56, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -510,7 +510,7 @@
 }
 
 .exam-status--scheduled {
-  background-color: rgba(31, 61, 43, 0.08);
+  background-color: rgba(16, 32, 56, 0.08);
   color: var(--green-900);
 }
 
@@ -701,8 +701,8 @@
   text-align: center;
   padding: 20px 14px;
   border-radius: var(--radius-md);
-  background-color: rgba(251, 247, 236, 0.06);
-  border: 1px solid rgba(251, 247, 236, 0.14);
+  background-color: rgba(255, 248, 249, 0.06);
+  border: 1px solid rgba(255, 248, 249, 0.14);
 }
 
 .stat-value {
@@ -829,7 +829,7 @@
 }
 
 .faq-item.is-open {
-  border-color: rgba(201, 149, 58, 0.55);
+  border-color: rgba(200, 30, 58, 0.45);
   box-shadow: var(--shadow-md);
 }
 
@@ -899,8 +899,8 @@
   padding: 92px 0;
   background-color: var(--cream-2);
   background-image:
-    linear-gradient(rgba(31, 61, 43, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(31, 61, 43, 0.028) 1px, transparent 1px);
+    linear-gradient(rgba(16, 32, 56, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 32, 56, 0.028) 1px, transparent 1px);
   background-size: 28px 28px;
   overflow: hidden;
   text-align: center;
@@ -996,7 +996,7 @@
   grid-template-columns: 1.35fr 1fr 1.15fr;
   gap: 44px;
   padding-bottom: 44px;
-  border-bottom: 1px solid rgba(251, 247, 236, 0.14);
+  border-bottom: 1px solid rgba(255, 248, 249, 0.14);
 }
 
 .footer-brand-title {
@@ -1017,7 +1017,7 @@
 .footer-about {
   margin: 0 0 22px;
   font-size: 0.9rem;
-  color: rgba(251, 247, 236, 0.8);
+  color: rgba(255, 248, 249, 0.8);
   line-height: 1.65;
   max-width: 38ch;
 }
@@ -1032,7 +1032,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  background-color: rgba(251, 247, 236, 0.08);
+  background-color: rgba(255, 248, 249, 0.08);
   color: var(--cream);
   display: inline-flex;
   align-items: center;
@@ -1067,7 +1067,7 @@
   display: inline-block;
   padding: 4px 0;
   font-size: 0.91rem;
-  color: rgba(251, 247, 236, 0.84);
+  color: rgba(255, 248, 249, 0.84);
   transition: color var(--transition);
 }
 
@@ -1083,7 +1083,7 @@
   flex-direction: column;
   gap: 12px;
   font-size: 0.91rem;
-  color: rgba(251, 247, 236, 0.86);
+  color: rgba(255, 248, 249, 0.86);
 }
 
 .footer-contact-item {
@@ -1106,7 +1106,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 0.84rem;
-  color: rgba(251, 247, 236, 0.72);
+  color: rgba(255, 248, 249, 0.72);
 }
 
 /* ==========================================================================

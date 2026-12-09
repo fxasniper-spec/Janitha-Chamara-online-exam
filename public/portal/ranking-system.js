@@ -408,9 +408,9 @@
       'Shashikala Rajapaksa'
     ];
     var institutes = [
-      { name: 'ආයතනය 01', district: 'Colombo' },
-      { name: 'ආයතනය 02', district: 'Kandy' },
-      { name: 'මාර්ගගත පන්ති', district: 'Gampaha' }
+      { name: 'Insitha - Panadura', district: 'Colombo' },
+      { name: 'Ryder - Thalpitiya', district: 'Kalutara' },
+      { name: 'Online', district: 'Islandwide' }
     ];
     // Intentional tie at 95 (ranks: 1, 2, 2, 4)
     var scores = [98, 95, 95, 92, 90, 89, 88, 86, 85, 84, 83, 82, 81, 80, 79, 78, 76, 75, 74, 72, 71, 70, 68, 66, 65, 63, 61, 59, 56, 54];
@@ -933,12 +933,12 @@
           '<div class="flex-1 min-w-[140px] text-xs font-bold text-slate-800 truncate">' + esc(ex.title) + '</div>' +
           '<input type="text" placeholder="Sitting label (e.g. Colombo)" value="' + esc(ex.session_label || '') + '" ' +
             'oninput="rankingPortal.updateModalExam(' + i + ',\'session_label\',this.value)" ' +
-            'class="w-full sm:w-40 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs outline-none focus:border-[#1F3D2B]" />' +
+            'class="w-full sm:w-40 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs outline-none focus:border-[#C81E3A]" />' +
           '<div class="flex items-center gap-1 ' + (isWeighted ? '' : 'opacity-60') + '">' +
             '<span class="text-[10px] font-bold text-slate-500">Wt%</span>' +
             '<input type="number" min="1" max="1000" step="1" value="' + esc(ex.weight || 100) + '" ' +
               'oninput="rankingPortal.updateModalExam(' + i + ',\'weight\',this.value)" ' +
-              'class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-center outline-none focus:border-[#1F3D2B]" />' +
+              'class="w-16 px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-center outline-none focus:border-[#C81E3A]" />' +
           '</div>' +
         '</div>'
       );
@@ -952,7 +952,7 @@
     var examYears = (st && st.data && st.data.examYears) || [];
     var catalog = allExamCatalog();
     var selectedSet = new Set(R.modalSelectedExams.map(function (x) { return x.exam_type + ':' + x.exam_id; }));
-    var inputCls = 'w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#1F3D2B]';
+    var inputCls = 'w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#C81E3A]';
     var labelCls = 'block text-[11px] font-bold uppercase text-slate-600 mb-1';
 
     var catalogHtml = catalog.length
@@ -962,8 +962,8 @@
           return (
             '<label class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200">' +
               '<input type="checkbox" ' + (chk ? 'checked' : '') + ' data-etype="' + esc(c.exam_type) + '" data-eid="' + esc(c.exam_id) + '" ' +
-                'onchange="rankingPortal.toggleExam(this.dataset.etype, this.dataset.eid, this.checked)" class="w-4 h-4 accent-[#2F5A40] rounded" />' +
-              '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold ' + (c.exam_type === 'PDF' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#F3EEDC] text-[#1F3D2B]') + '">' + esc(c.exam_type) + '</span>' +
+                'onchange="rankingPortal.toggleExam(this.dataset.etype, this.dataset.eid, this.checked)" class="w-4 h-4 accent-[#C81E3A] rounded" />' +
+              '<span class="px-2 py-0.5 rounded text-[10px] font-extrabold ' + (c.exam_type === 'PDF' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#FCECEF] text-[#102038]') + '">' + esc(c.exam_type) + '</span>' +
               '<span class="text-xs font-bold text-slate-800 flex-1 truncate">' + esc(c.title) + '</span>' +
               '<span class="text-[11px] text-slate-400 hidden sm:inline">' + esc(c.meta) + '</span>' +
             '</label>'
@@ -1023,22 +1023,22 @@
 
           '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">' +
             '<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">' +
-              '<input type="checkbox" id="rk-tie-time" ' + (g.tie_breaker_time !== false ? 'checked' : '') + ' class="accent-[#2F5A40]" /> Faster time breaks ties' +
+              '<input type="checkbox" id="rk-tie-time" ' + (g.tie_breaker_time !== false ? 'checked' : '') + ' class="accent-[#C81E3A]" /> Faster time breaks ties' +
             '</label>' +
             '<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">' +
-              '<input type="checkbox" id="rk-show-marks" ' + (g.show_marks !== false ? 'checked' : '') + ' class="accent-[#2F5A40]" /> Show marks & %' +
+              '<input type="checkbox" id="rk-show-marks" ' + (g.show_marks !== false ? 'checked' : '') + ' class="accent-[#C81E3A]" /> Show marks & %' +
             '</label>' +
             '<label class="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">' +
-              '<input type="checkbox" id="rk-show-inst" ' + (g.show_institute !== false ? 'checked' : '') + ' class="accent-[#2F5A40]" /> Show institute' +
+              '<input type="checkbox" id="rk-show-inst" ' + (g.show_institute !== false ? 'checked' : '') + ' class="accent-[#C81E3A]" /> Show institute' +
             '</label>' +
             '<label class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer">' +
-              '<input type="checkbox" id="rk-published" ' + (g.is_published ? 'checked' : '') + ' class="accent-[#2F5A40]" /> Ranking Open (Publish)' +
+              '<input type="checkbox" id="rk-published" ' + (g.is_published ? 'checked' : '') + ' class="accent-[#C81E3A]" /> Ranking Open (Publish)' +
             '</label>' +
           '</div>' +
 
           '<div class="pt-4 flex justify-end gap-2.5 border-t border-slate-100">' +
             '<button type="button" onclick="rankingPortal.closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>' +
-            '<button type="submit" id="rk-save-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC] shadow-sm">Save Ranking Group</button>' +
+            '<button type="submit" id="rk-save-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#C81E3A] hover:bg-[#9E142B] text-white shadow-sm">Save Ranking Group</button>' +
           '</div>' +
         '</form>' +
       '</div>'
@@ -1313,9 +1313,9 @@
       return window.rankingExport.buildInstituteMeta(allRows, cfg);
     }
     var palette = cfg.institutePalette || [
-      { bg: '#E4EBDD', text: '#1F3D2B', border: '#C7D6BC' },
-      { bg: '#F1E2BE', text: '#7C5314', border: '#DFC58A' },
-      { bg: '#F3EEDC', text: '#2F5A40', border: '#D7D1B8' },
+      { bg: '#FCECEF', text: '#C81E3A', border: '#F5C2CB' },
+      { bg: '#EEF2F7', text: '#102038', border: '#CBD5E1' },
+      { bg: '#FFF8F9', text: '#9E142B', border: '#F5C2CB' },
       { bg: '#E0F2FE', text: '#075985', border: '#BAE6FD' },
       { bg: '#FCE7F3', text: '#9D174D', border: '#FBCFE8' },
       { bg: '#F3E8FF', text: '#6B21A8', border: '#E9D5FF' }
@@ -1371,10 +1371,10 @@
       ordered.map(function (row, colIdx) {
         var rk = Number(row.rank);
         var isCenter = ordered.length >= 3 ? colIdx === 1 : rk === 1;
-        var ring = rk === 1 ? 'border-[#C9953A] bg-gradient-to-b from-[#F3EEDC] to-white shadow-md'
+        var ring = rk === 1 ? 'border-[#C81E3A] bg-gradient-to-b from-[#FCECEF] to-white shadow-md'
           : rk === 2 ? 'border-slate-300 bg-gradient-to-b from-slate-100 to-white'
-          : 'border-[#D4A54A] bg-gradient-to-b from-[#FBF4E1] to-white';
-        var pill = rk === 1 ? 'bg-[#1F3D2B] text-[#FBF7EC]' : rk === 2 ? 'bg-slate-200 text-slate-800' : 'bg-[#F1E2BE] text-[#1F3D2B]';
+          : 'border-[#F5C2CB] bg-gradient-to-b from-[#FFF8F9] to-white';
+        var pill = rk === 1 ? 'bg-[#102038] text-white' : rk === 2 ? 'bg-slate-200 text-slate-800' : 'bg-[#FCECEF] text-[#C81E3A]';
         var label = rk === 1 ? '1st Place · Gold' : rk === 2 ? '2nd Place · Silver' : '3rd Place · Bronze';
         var scoreTxt = row.score != null
           ? fmtNum(row.score) + (row.total_marks ? ' / ' + fmtNum(row.total_marks) : '')
@@ -1384,11 +1384,11 @@
             '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ' + pill + '">' +
               '#' + rk + ' · ' + label +
             '</span>' +
-            '<h3 class="mt-3 text-base font-extrabold text-[#1F3D2B] break-words leading-snug">' + esc(row.student_name) + '</h3>' +
-            (showInstitute ? '<p class="text-xs font-semibold text-[#6B7568] mt-1 break-words leading-snug">' + esc(row.institute || 'Unassigned') + '</p>' : '') +
+            '<h3 class="mt-3 text-base font-extrabold text-[#102038] break-words leading-snug">' + esc(row.student_name) + '</h3>' +
+            (showInstitute ? '<p class="text-xs font-semibold text-slate-500 mt-1 break-words leading-snug">' + esc(row.institute || 'Unassigned') + '</p>' : '') +
             (showMarks
-              ? '<div class="mt-3 inline-flex items-baseline gap-2 px-3.5 py-1.5 rounded-xl bg-[#E4EBDD]/75 border border-[#C7D6BC]">' +
-                  '<span class="text-lg font-extrabold text-[#2F5A40]">' + esc(fmtPct(row.percentage)) + '</span>' +
+              ? '<div class="mt-3 inline-flex items-baseline gap-2 px-3.5 py-1.5 rounded-xl bg-[#FFF8F9] border border-[#F5C2CB]">' +
+                  '<span class="text-lg font-extrabold text-[#C81E3A]">' + esc(fmtPct(row.percentage)) + '</span>' +
                   '<span class="text-xs font-bold text-slate-600">(' + esc(scoreTxt) + ')</span>' +
                 '</div>'
               : '') +
@@ -1404,7 +1404,7 @@
     var insts = (facets && facets.institutes) || [];
     var batches = (facets && facets.batches) || [];
     var dists = (facets && facets.districts) || [];
-    var selCls = 'px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-[#1F3D2B]';
+    var selCls = 'px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none focus:border-[#C81E3A]';
     var selectedInstSet = new Set((f.institutes || []).map(function (x) { return String(x).toLowerCase(); }));
     var selectedBatchSet = new Set((f.batches || []).map(function (x) { return String(x).toLowerCase(); }));
     var anyActive = hasCohortFilter() || !!(f.dateFrom || f.dateTo || (f.search && f.search.trim()));
@@ -1413,11 +1413,11 @@
       ? '<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">' +
           '<span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Institutes (Multi):</span>' +
           '<button type="button" onclick="rankingPortal.clearInstitutes()" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ' +
-            (!selectedInstSet.size ? 'bg-[#1F3D2B] text-[#FBF7EC] border-[#1F3D2B]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">All</button>' +
+            (!selectedInstSet.size ? 'bg-[#102038] text-white border-[#102038]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">All</button>' +
           insts.map(function (x) {
             var on = selectedInstSet.has(String(x).toLowerCase());
             return '<button type="button" data-inst="' + esc(x) + '" onclick="rankingPortal.toggleInstitute(this.dataset.inst)" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ' +
-              (on ? 'bg-[#2F5A40] text-white border-[#2F5A40] shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
+              (on ? 'bg-[#C81E3A] text-white border-[#C81E3A] shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
               (on ? '✓ ' : '') + esc(x) + '</button>';
           }).join('') +
         '</div>'
@@ -1427,11 +1427,11 @@
       ? '<div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">' +
           '<span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Batches (Multi):</span>' +
           '<button type="button" onclick="rankingPortal.clearBatches()" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ' +
-            (!selectedBatchSet.size ? 'bg-[#1F3D2B] text-[#FBF7EC] border-[#1F3D2B]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">All</button>' +
+            (!selectedBatchSet.size ? 'bg-[#102038] text-white border-[#102038]' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50') + '">All</button>' +
           batches.map(function (x) {
             var on = selectedBatchSet.has(String(x).toLowerCase());
             return '<button type="button" data-batch="' + esc(x) + '" onclick="rankingPortal.toggleBatch(this.dataset.batch)" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ' +
-              (on ? 'bg-[#2F5A40] text-[#FBF7EC] border-[#2F5A40] shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
+              (on ? 'bg-[#C81E3A] text-white border-[#C81E3A] shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100') + '">' +
               (on ? '✓ ' : '') + esc(x) + '</button>';
           }).join('') +
         '</div>'
@@ -1443,7 +1443,7 @@
           '<div class="relative flex-1 min-w-[190px]">' +
             '<i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>' +
             '<input type="text" id="rk-search-inp" value="' + esc(f.search) + '" oninput="rankingPortal.setSearch(this.value)" ' +
-              'placeholder="Search by student name or ID…" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-[#1F3D2B]" />' +
+              'placeholder="Search by student name or ID…" class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm outline-none focus:border-[#C81E3A]" />' +
           '</div>' +
           '<select onchange="rankingPortal.setFilter(\'district\', this.value)" class="' + selCls + '">' +
             '<option value="">All Districts</option>' +
@@ -1455,7 +1455,7 @@
         '</div>' +
         multiInstHtml +
         multiBatchHtml +
-        '<div id="rk-filter-summary" class="' + ((anyActive && filteredCount != null) ? '' : 'hidden ') + 'pt-1 text-[11px] font-semibold text-[#2F5A40] flex flex-wrap items-center justify-between gap-2">' +
+        '<div id="rk-filter-summary" class="' + ((anyActive && filteredCount != null) ? '' : 'hidden ') + 'pt-1 text-[11px] font-semibold text-[#C81E3A] flex flex-wrap items-center justify-between gap-2">' +
           ((anyActive && filteredCount != null)
             ? '<span>Showing ' + esc(filteredCount) + ' filtered student' + (filteredCount === 1 ? '' : 's') + (hasCohortFilter() ? ' · Ranks recalculated dynamically' : '') + '</span>' +
               (buildFilterLabel() ? '<span class="text-slate-500">' + esc(buildFilterLabel()) + '</span>' : '')
@@ -1480,11 +1480,11 @@
     }
 
     return (
-      '<div class="bg-white rounded-2xl border border-[#D8E2D0] shadow-sm overflow-hidden">' +
+      '<div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">' +
         '<div class="overflow-x-auto">' +
           '<table class="w-full text-left border-collapse min-w-[600px] sm:min-w-[680px]">' +
             '<thead>' +
-              '<tr class="bg-[#1F3D2B] text-[11px] font-extrabold uppercase tracking-wider text-[#FBF7EC] border-b-2 border-[#C9953A]">' +
+              '<tr class="bg-[#102038] text-[11px] font-extrabold uppercase tracking-wider text-white border-b-2 border-[#C81E3A]">' +
                 '<th class="py-2.5 px-2.5 sm:py-3 sm:px-4 w-14 sm:w-16 text-center">Rank</th>' +
                 '<th class="py-2.5 px-2.5 sm:py-3 sm:px-4 min-w-[175px] sm:min-w-[210px]">Student Name</th>' +
                 (showInstitute ? '<th class="py-2.5 px-2.5 sm:py-3 sm:px-4 min-w-[130px] sm:min-w-[145px]">Institute</th>' : '') +
@@ -1495,21 +1495,21 @@
                 (showWhatsAppCol ? '<th class="py-2.5 px-2.5 sm:py-3 sm:px-4 w-20 text-right no-print">Share</th>' : '') +
               '</tr>' +
             '</thead>' +
-            '<tbody class="divide-y divide-[#E4EBDD] text-xs sm:text-sm">' +
+            '<tbody class="divide-y divide-slate-200/80 text-xs sm:text-sm">' +
             slice.map(function (r, idx) {
               var rk = Number(r.rank);
               var isTop3 = rk > 0 && rk <= 3;
               var isTop10 = rk > 0 && rk <= 10;
-              var badge = rk === 1 ? 'bg-[#1F3D2B] text-[#FBF7EC] ring-2 ring-[#C9953A]'
+              var badge = rk === 1 ? 'bg-[#102038] text-white ring-2 ring-[#C81E3A]'
                 : rk === 2 ? 'bg-slate-200 text-slate-800 ring-2 ring-slate-300'
-                : rk === 3 ? 'bg-[#F1E2BE] text-[#1F3D2B] ring-2 ring-[#C9953A]'
-                : isTop10 ? 'bg-[#1F3D2B] text-[#FBF7EC] ring-1 ring-[#C9953A]'
-                : 'bg-[#F3EEDC] text-[#1F3D2B] border border-[#DFC58A]';
+                : rk === 3 ? 'bg-[#FCECEF] text-[#C81E3A] ring-2 ring-[#C81E3A]'
+                : isTop10 ? 'bg-[#102038] text-white ring-1 ring-[#C81E3A]'
+                : 'bg-[#FFF8F9] text-[#102038] border border-[#F5C2CB]';
               var rowBg = r.is_me
-                ? 'bg-[#E4EBDD]/70 ring-1 ring-inset ring-[#5B7355]'
+                ? 'bg-[#FCECEF]/80 ring-1 ring-inset ring-[#C81E3A]'
                 : isTop3
-                  ? 'bg-[#FBF5E4]/85 hover:bg-[#FBF5E4]'
-                  : (idx % 2 === 1 ? 'bg-[#FFFDF7] hover:bg-[#FBF7EC]' : 'bg-white hover:bg-[#FBF7EC]');
+                  ? 'bg-[#FFF8F9] hover:bg-[#FCECEF]/60'
+                  : (idx % 2 === 1 ? 'bg-slate-50/70 hover:bg-[#FFF8F9]' : 'bg-white hover:bg-[#FFF8F9]');
               var instName = cleanText(r.institute || 'Unassigned').trim() || 'Unassigned';
               var chipSt = (instMeta.instColorMap && instMeta.instColorMap[instName]) || { bg: '#F1F5F9', text: '#475569', border: '#CBD5E1' };
               var rowKey = (r.student_id || '') + '|' + (r.student_name || '');
@@ -1523,9 +1523,9 @@
                     '<span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full font-extrabold text-[11px] sm:text-xs ' + badge + '">' + rk + '</span>' +
                   '</td>' +
                   '<td class="py-2.5 px-2.5 sm:py-3 sm:px-4 align-middle">' +
-                    '<div class="font-bold text-[#1F3D2B] flex items-center gap-1.5 sm:gap-2 leading-relaxed">' +
+                    '<div class="font-bold text-[#102038] flex items-center gap-1.5 sm:gap-2 leading-relaxed">' +
                       '<span class="break-words">' + esc(r.student_name) + '</span>' +
-                      (r.is_me ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#2F5A40] text-white shrink-0">YOU</span>' : '') +
+                      (r.is_me ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#C81E3A] text-white shrink-0">YOU</span>' : '') +
                     '</div>' +
                     '<div class="text-[10.5px] sm:text-[11px] text-slate-500 font-mono mt-0.5">' +
                       esc(r.student_id || '') + (r.batch ? ' · ' + esc(r.batch) : '') + (r.district ? ' · ' + esc(r.district) : '') +
@@ -1541,12 +1541,12 @@
                   (showInstitute
                     ? '<td class="py-2.5 px-2 sm:py-3 sm:px-3 text-center align-middle">' +
                         (instRk
-                          ? '<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FBF7EC] text-[#1F3D2B] border border-[#DFC58A]">#' + instRk + '</span>'
+                          ? '<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#FFF8F9] text-[#102038] border border-[#F5C2CB]">#' + instRk + '</span>'
                           : '<span class="text-xs text-slate-400">—</span>') +
                       '</td>'
                     : '') +
-                  (showMarks ? '<td class="py-2.5 px-2.5 sm:py-3 sm:px-4 text-right font-extrabold text-[#2F5A40] tabular-nums align-middle whitespace-nowrap">' + esc(scoreStr) + '</td>' : '') +
-                  (showMarks ? '<td class="py-2.5 px-2.5 sm:py-3 sm:px-4 text-right font-extrabold text-[#1F3D2B] tabular-nums align-middle whitespace-nowrap">' + esc(fmtPct(r.percentage)) + '</td>' : '') +
+                  (showMarks ? '<td class="py-2.5 px-2.5 sm:py-3 sm:px-4 text-right font-extrabold text-[#C81E3A] tabular-nums align-middle whitespace-nowrap">' + esc(scoreStr) + '</td>' : '') +
+                  (showMarks ? '<td class="py-2.5 px-2.5 sm:py-3 sm:px-4 text-right font-extrabold text-[#102038] tabular-nums align-middle whitespace-nowrap">' + esc(fmtPct(r.percentage)) + '</td>' : '') +
                   '<td class="py-3 px-4 text-right text-xs font-medium text-slate-500 hidden sm:table-cell tabular-nums align-middle whitespace-nowrap">' + fmtTime(r.time_taken_sec) + '</td>' +
                   (showWhatsAppCol
                     ? '<td class="py-3 px-4 text-right align-middle no-print">' +
@@ -1570,12 +1570,12 @@
           '</table>' +
         '</div>' +
         (pages > 1
-          ? '<div class="px-4 py-3 bg-[#FBF7EC] border-t border-[#E4EBDD] flex items-center justify-between text-xs font-semibold text-[#1F3D2B] no-print">' +
+          ? '<div class="px-4 py-3 bg-[#FFF8F9] border-t border-[#F5C2CB] flex items-center justify-between text-xs font-semibold text-[#102038] no-print">' +
               '<span>Showing ' + (start + 1) + '–' + Math.min(start + PAGE_SIZE, total) + ' of ' + total + '</span>' +
               '<div class="flex items-center gap-1.5">' +
-                '<button type="button" ' + (R.page <= 1 ? 'disabled' : '') + ' onclick="rankingPortal.setPage(' + (R.page - 1) + ')" class="px-3 py-1.5 rounded-lg border border-[#D8E2D0] bg-white disabled:opacity-40">Prev</button>' +
+                '<button type="button" ' + (R.page <= 1 ? 'disabled' : '') + ' onclick="rankingPortal.setPage(' + (R.page - 1) + ')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white disabled:opacity-40">Prev</button>' +
                 '<span class="px-2 font-bold">Page ' + R.page + ' / ' + pages + '</span>' +
-                '<button type="button" ' + (R.page >= pages ? 'disabled' : '') + ' onclick="rankingPortal.setPage(' + (R.page + 1) + ')" class="px-3 py-1.5 rounded-lg border border-[#D8E2D0] bg-white disabled:opacity-40">Next</button>' +
+                '<button type="button" ' + (R.page >= pages ? 'disabled' : '') + ' onclick="rankingPortal.setPage(' + (R.page + 1) + ')" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white disabled:opacity-40">Next</button>' +
               '</div>' +
             '</div>'
           : '') +
@@ -1586,9 +1586,9 @@
   function renderResultSheetHtml(snap, visibleRows) {
     var cfg = window.RANKING_TEMPLATE_CONFIG || {};
     var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
-    var subject = cfg.subjectHeading || siteCfg.subject || 'විෂය නාමය';
-    var teacher = cfg.teacherName || siteCfg.teacherName || 'ගුරුවරයාගේ නම';
-    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 7X XXX XXXX';
+    var subject = cfg.subjectHeading || siteCfg.subject || '2028 A/L ACCOUNTING';
+    var teacher = cfg.teacherName || siteCfg.teacherName || 'JANITHA CHAMARA';
+    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '076 7133 770 | 071 763 3770';
     var filterLabel = buildFilterLabel();
     var todayLabel = fmtDateShort(new Date());
     var instMeta = computeScreenInstituteMeta(visibleRows);
@@ -1599,21 +1599,21 @@
     var curPage = Math.min(R.page, pages);
 
     var headerHtml =
-      '<div class="rounded-2xl bg-[#FBF7EC] border border-[#D8E2D0] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">' +
+      '<div class="rounded-2xl bg-[#FFF8F9] border border-[#F5C2CB] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">' +
         '<div class="min-w-0">' +
-          '<div class="text-xs font-extrabold text-[#2F5A40] tracking-wide">' + esc(subject) + ' · <span class="text-[#1F3D2B]">' + esc(teacher) + '</span></div>' +
-          '<div class="text-lg font-extrabold text-[#1F3D2B] leading-snug mt-0.5 break-words">' + esc(snap.title) + '</div>' +
-          (filterLabel ? '<div class="text-xs font-semibold text-[#2F5A40] mt-1">' + esc(filterLabel) + '</div>' : '') +
+          '<div class="text-xs font-extrabold text-[#C81E3A] tracking-wide">' + esc(subject) + ' · <span class="text-[#102038]">' + esc(teacher) + '</span></div>' +
+          '<div class="text-lg font-extrabold text-[#102038] leading-snug mt-0.5 break-words">' + esc(snap.title) + '</div>' +
+          (filterLabel ? '<div class="text-xs font-semibold text-[#C81E3A] mt-1">' + esc(filterLabel) + '</div>' : '') +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-2 shrink-0">' +
-          '<span class="px-3 py-1 rounded-full bg-white border border-[#D8E2D0] text-xs font-bold text-[#1F3D2B]">Date: ' + esc(todayLabel) + '</span>' +
-          '<span class="px-3 py-1 rounded-full bg-[#1F3D2B] text-[#FBF7EC] text-xs font-extrabold">' + esc(total) + ' Students</span>' +
+          '<span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-[#102038]">Date: ' + esc(todayLabel) + '</span>' +
+          '<span class="px-3 py-1 rounded-full bg-[#102038] text-white text-xs font-extrabold">' + esc(total) + ' Students</span>' +
         '</div>' +
       '</div>';
 
     var legendHtml = showInstitute && instMeta.uniqueInsts && instMeta.uniqueInsts.length
       ? '<div class="flex flex-wrap items-center gap-2 px-1">' +
-          '<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1F3D2B]">Institutes:</span>' +
+          '<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#102038]">Institutes:</span>' +
           instMeta.uniqueInsts.map(function (inst) {
             var st = instMeta.instColorMap[inst];
             return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold" style="background:' + st.bg + ';border:1px solid ' + st.border + ';color:' + st.text + ';">' +
@@ -1623,14 +1623,14 @@
       : '';
 
     var footerHtml =
-      '<div class="rounded-2xl bg-[#FBF7EC] border border-[#D8E2D0] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#1F3D2B]">' +
+      '<div class="rounded-2xl bg-[#FFF8F9] border border-[#F5C2CB] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-semibold text-[#102038]">' +
         '<div class="flex items-center gap-2">' +
-          '<span class="font-extrabold text-[#2F5A40]">WhatsApp:</span>' +
+          '<span class="font-extrabold text-[#C81E3A]">WhatsApp:</span>' +
           '<span class="font-extrabold">' + esc(phone) + '</span>' +
         '</div>' +
         '<div class="flex items-center gap-3">' +
-          '<span class="text-[#6B7568]">Generated on ' + esc(todayLabel) + '</span>' +
-          '<span class="px-2.5 py-0.5 rounded-full bg-[#1F3D2B] text-[#FBF7EC] font-extrabold">Page ' + curPage + ' of ' + pages + '</span>' +
+          '<span class="text-slate-500">Generated on ' + esc(todayLabel) + '</span>' +
+          '<span class="px-2.5 py-0.5 rounded-full bg-[#102038] text-white font-extrabold">Page ' + curPage + ' of ' + pages + '</span>' +
         '</div>' +
       '</div>';
 
@@ -1764,9 +1764,9 @@
     var rows = visibleRows || [];
     var cfg = window.RANKING_TEMPLATE_CONFIG || {};
     var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
-    var subject = cfg.subjectHeading || siteCfg.subject || 'විෂය නාමය';
-    var teacher = cfg.teacherName || siteCfg.teacherName || 'ගුරුවරයාගේ නම';
-    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 7X XXX XXXX';
+    var subject = cfg.subjectHeading || siteCfg.subject || '2028 A/L ACCOUNTING';
+    var teacher = cfg.teacherName || siteCfg.teacherName || 'JANITHA CHAMARA';
+    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '076 7133 770 | 071 763 3770';
     var filterLabel = buildFilterLabel();
     var todayLabel = fmtDateShort(new Date());
     var instMeta = computeScreenInstituteMeta(rows);
@@ -1779,22 +1779,22 @@
     if (!rows.length) return '';
 
     var headerHtml =
-      '<div class="rk-print-header" style="background:#FBF7EC;border:1.5px solid #D8E2D0;border-bottom:2.5px solid #C9953A;border-radius:12px;padding:10px 14px;margin-bottom:10px;">' +
+      '<div class="rk-print-header" style="background:#FFF8F9;border:1.5px solid #F5C2CB;border-bottom:2.5px solid #C81E3A;border-radius:12px;padding:10px 14px;margin-bottom:10px;">' +
         '<table style="width:100%;border-collapse:collapse;table-layout:fixed;"><tr>' +
           '<td style="vertical-align:middle;text-align:left;padding-right:10px;">' +
-            '<div style="font-family:' + fontSi + ';font-size:10.5px;font-weight:800;color:#2F5A40;letter-spacing:0.02em;line-height:1.3;">' +
-              esc(subject) + ' · <span style="color:#1F3D2B;">' + esc(teacher) + '</span>' +
+            '<div style="font-family:' + fontSi + ';font-size:10.5px;font-weight:800;color:#C81E3A;letter-spacing:0.02em;line-height:1.3;">' +
+              esc(subject) + ' · <span style="color:#102038;">' + esc(teacher) + '</span>' +
             '</div>' +
-            '<div style="font-family:' + fontSi + ';font-size:15.5px;font-weight:800;color:#1F3D2B;line-height:1.34;margin-top:2px;word-break:normal;overflow-wrap:break-word;">' +
+            '<div style="font-family:' + fontSi + ';font-size:15.5px;font-weight:800;color:#102038;line-height:1.34;margin-top:2px;word-break:normal;overflow-wrap:break-word;">' +
               esc(snap.title) +
             '</div>' +
             (filterLabel
-              ? '<div style="font-family:' + fontSi + ';font-size:10.5px;font-weight:700;color:#2F5A40;line-height:1.35;margin-top:3px;word-break:normal;overflow-wrap:break-word;">' + esc(filterLabel) + '</div>'
+              ? '<div style="font-family:' + fontSi + ';font-size:10.5px;font-weight:700;color:#C81E3A;line-height:1.35;margin-top:3px;word-break:normal;overflow-wrap:break-word;">' + esc(filterLabel) + '</div>'
               : '') +
           '</td>' +
           '<td style="width:136px;vertical-align:middle;text-align:right;white-space:nowrap;">' +
-            '<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#FFFFFF;border:1px solid #D8E2D0;font-family:' + fontUi + ';font-size:9.8px;font-weight:700;color:#1F3D2B;margin-bottom:4px;">Date: ' + esc(todayLabel) + '</span><br/>' +
-            '<span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#1F3D2B;font-family:' + fontUi + ';font-size:9.8px;font-weight:800;color:#FBF7EC;">' + esc(rows.length) + ' Students</span>' +
+            '<span style="display:inline-block;padding:3px 9px;border-radius:999px;background:#FFFFFF;border:1px solid #CBD5E1;font-family:' + fontUi + ';font-size:9.8px;font-weight:700;color:#102038;margin-bottom:4px;">Date: ' + esc(todayLabel) + '</span><br/>' +
+            '<span style="display:inline-block;padding:3px 10px;border-radius:999px;background:#102038;font-family:' + fontUi + ';font-size:9.8px;font-weight:800;color:#FFFFFF;">' + esc(rows.length) + ' Students</span>' +
           '</td>' +
         '</tr></table>' +
       '</div>';
@@ -1808,10 +1808,10 @@
           '<tr>' +
           ordered.map(function (row) {
             var rk = Number(row.rank);
-            var bg = rk === 1 ? '#FBF5E4' : rk === 2 ? '#F8FAFC' : '#FFFBF0';
-            var borderCol = rk === 1 ? '#C9953A' : rk === 2 ? '#CBD5E1' : '#D4A54A';
-            var pillBg = rk === 1 ? '#1F3D2B' : rk === 2 ? '#E2E8F0' : '#F1E2BE';
-            var pillTxt = rk === 1 ? '#FBF7EC' : rk === 2 ? '#1E293B' : '#1F3D2B';
+            var bg = rk === 1 ? '#FCECEF' : rk === 2 ? '#F8FAFC' : '#FFF8F9';
+            var borderCol = rk === 1 ? '#C81E3A' : rk === 2 ? '#CBD5E1' : '#F5C2CB';
+            var pillBg = rk === 1 ? '#102038' : rk === 2 ? '#E2E8F0' : '#FCECEF';
+            var pillTxt = rk === 1 ? '#FFFFFF' : rk === 2 ? '#1E293B' : '#C81E3A';
             var label = rk === 1 ? '1st · Gold' : rk === 2 ? '2nd · Silver' : '3rd · Bronze';
             var scoreTxt = row.score != null
               ? fmtNum(row.score) + (row.total_marks ? ' / ' + fmtNum(row.total_marks) : '')
@@ -1819,13 +1819,13 @@
             return (
               '<td style="vertical-align:stretch;background:' + bg + ';border:1.5px solid ' + borderCol + ';border-radius:12px;padding:8px 7px;text-align:center;">' +
                 '<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:' + pillBg + ';color:' + pillTxt + ';font-family:' + fontUi + ';font-size:9.2px;font-weight:800;">#' + rk + ' · ' + label + '</span>' +
-                '<div style="margin-top:5px;font-family:' + fontSi + ';font-size:11.2px;font-weight:800;color:#1F3D2B;line-height:1.4;word-break:normal;overflow-wrap:anywhere;">' + esc(row.student_name || 'Student') + '</div>' +
+                '<div style="margin-top:5px;font-family:' + fontSi + ';font-size:11.2px;font-weight:800;color:#102038;line-height:1.4;word-break:normal;overflow-wrap:anywhere;">' + esc(row.student_name || 'Student') + '</div>' +
                 (showInstitute
-                  ? '<div style="margin-top:2px;font-family:' + fontSi + ';font-size:9.2px;font-weight:600;color:#6B7568;line-height:1.32;word-break:normal;overflow-wrap:anywhere;">' + esc(row.institute || 'Unassigned') + '</div>'
+                  ? '<div style="margin-top:2px;font-family:' + fontSi + ';font-size:9.2px;font-weight:600;color:#64748B;line-height:1.32;word-break:normal;overflow-wrap:anywhere;">' + esc(row.institute || 'Unassigned') + '</div>'
                   : '') +
                 (showMarks
-                  ? '<div style="margin-top:5px;display:inline-block;padding:2px 7px;border-radius:8px;background:#E4EBDD;border:1px solid #C7D6BC;font-family:' + fontUi + ';font-size:10.5px;font-weight:800;color:#1F3D2B;">' +
-                      '<span style="color:#2F5A40;">' + esc(fmtPct(row.percentage)) + '</span> ' +
+                  ? '<div style="margin-top:5px;display:inline-block;padding:2px 7px;border-radius:8px;background:#FFFFFF;border:1px solid #F5C2CB;font-family:' + fontUi + ';font-size:10.5px;font-weight:800;color:#102038;">' +
+                      '<span style="color:#C81E3A;">' + esc(fmtPct(row.percentage)) + '</span> ' +
                       '<span style="font-size:9.2px;color:#475569;font-weight:700;">(' + esc(scoreTxt) + ')</span>' +
                     '</div>'
                   : '') +
@@ -1836,7 +1836,7 @@
         '</table>';
     }
 
-    var thCss = 'padding:7px 7px;font-family:' + fontUi + ';font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#FBF7EC;background:#1F3D2B;border-bottom:2px solid #C9953A;vertical-align:middle;box-sizing:border-box;';
+    var thCss = 'padding:7px 7px;font-family:' + fontUi + ';font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#FFFFFF;background:#102038;border-bottom:2px solid #C81E3A;vertical-align:middle;box-sizing:border-box;';
     var wRank = showInstitute && showMarks ? '8%' : (showInstitute || showMarks ? '10%' : '14%');
     var wName = showInstitute && showMarks ? '35%' : (showInstitute ? '46%' : (showMarks ? '58%' : '86%'));
     var wInst = showMarks ? '24%' : '30%';
@@ -1858,12 +1858,12 @@
       var rk = Number(r.rank);
       var isTop3 = rk > 0 && rk <= 3;
       var isTop10 = rk > 0 && rk <= 10;
-      var bg = isTop3 ? '#FBF5E4' : (idx % 2 === 1 ? '#FFFDF7' : '#FFFFFF');
-      var borderBot = idx === rows.length - 1 ? 'border-bottom:1.5px solid #D8E2D0;' : 'border-bottom:1px solid #E4EBDD;';
+      var bg = isTop3 ? '#FFF8F9' : (idx % 2 === 1 ? '#F8FAFC' : '#FFFFFF');
+      var borderBot = idx === rows.length - 1 ? 'border-bottom:1.5px solid #CBD5E1;' : 'border-bottom:1px solid #E2E8F0;';
       var tdCss = 'padding:6.5px 7px;vertical-align:middle;box-sizing:border-box;background:' + bg + ';' + borderBot;
-      var circleBg = isTop10 ? '#1F3D2B' : '#F3EEDC';
-      var circleTxt = isTop10 ? '#FBF7EC' : '#1F3D2B';
-      var circleBorder = isTop10 ? '2px solid #C9953A' : '1px solid #DFC58A';
+      var circleBg = isTop10 ? '#102038' : '#FFF8F9';
+      var circleTxt = isTop10 ? '#FFFFFF' : '#102038';
+      var circleBorder = isTop10 ? '2px solid #C81E3A' : '1px solid #F5C2CB';
       var instName = cleanText(r.institute || 'Unassigned').trim() || 'Unassigned';
       var chipSt = (instMeta.instColorMap && instMeta.instColorMap[instName]) || { bg: '#F1F5F9', text: '#475569', border: '#CBD5E1' };
       var rowKey = (r.student_id || '') + '|' + (r.student_name || '');
@@ -1875,11 +1875,11 @@
 
       return (
         '<tr class="rk-print-tr">' +
-          '<td style="' + tdCss + 'border-left:1.5px solid #D8E2D0;text-align:center;">' +
+          '<td style="' + tdCss + 'border-left:1.5px solid #CBD5E1;text-align:center;">' +
             '<span style="display:inline-block;width:23px;height:23px;line-height:19px;text-align:center;border-radius:999px;background:' + circleBg + ';color:' + circleTxt + ';border:' + circleBorder + ';font-family:' + fontUi + ';font-size:9.8px;font-weight:800;box-sizing:border-box;">' + rk + '</span>' +
           '</td>' +
           '<td style="' + tdCss + 'text-align:left;">' +
-            '<div style="font-family:' + fontSi + ';font-size:11px;font-weight:700;color:#1F3D2B;line-height:1.46;word-break:normal;overflow-wrap:anywhere;">' + esc(r.student_name || 'Student') + '</div>' +
+            '<div style="font-family:' + fontSi + ';font-size:11px;font-weight:700;color:#102038;line-height:1.46;word-break:normal;overflow-wrap:anywhere;">' + esc(r.student_name || 'Student') + '</div>' +
             (subMeta ? '<div style="font-family:' + fontMono + ';font-size:8.8px;font-weight:600;color:#64748B;line-height:1.32;margin-top:1.5px;word-break:normal;overflow-wrap:anywhere;">' + esc(subMeta) + '</div>' : '') +
           '</td>' +
           (showInstitute
@@ -1890,15 +1890,15 @@
           (showInstitute
             ? '<td style="' + tdCss + 'text-align:center;">' +
                 (instRk
-                  ? '<span style="display:inline-block;padding:2px 6px;border-radius:999px;background:#FBF7EC;border:1px solid #DFC58A;font-family:' + fontUi + ';font-size:9.6px;font-weight:800;color:#1F3D2B;white-space:nowrap;">#' + instRk + '</span>'
+                  ? '<span style="display:inline-block;padding:2px 6px;border-radius:999px;background:#FFF8F9;border:1px solid #F5C2CB;font-family:' + fontUi + ';font-size:9.6px;font-weight:800;color:#102038;white-space:nowrap;">#' + instRk + '</span>'
                   : '<span style="color:#94A3B8;font-size:10px;">—</span>') +
               '</td>'
             : '') +
           (showMarks
-            ? '<td style="' + tdCss + 'text-align:right;font-family:' + fontUi + ';font-size:10.6px;font-weight:800;color:#2F5A40;white-space:nowrap;">' + esc(scoreStr) + '</td>'
+            ? '<td style="' + tdCss + 'text-align:right;font-family:' + fontUi + ';font-size:10.6px;font-weight:800;color:#C81E3A;white-space:nowrap;">' + esc(scoreStr) + '</td>'
             : '') +
           (showMarks
-            ? '<td style="' + tdCss + 'border-right:1.5px solid #D8E2D0;text-align:right;font-family:' + fontUi + ';font-size:10.6px;font-weight:800;color:#1F3D2B;white-space:nowrap;">' + esc(fmtPct(r.percentage)) + '</td>'
+            ? '<td style="' + tdCss + 'border-right:1.5px solid #CBD5E1;text-align:right;font-family:' + fontUi + ';font-size:10.6px;font-weight:800;color:#102038;white-space:nowrap;">' + esc(fmtPct(r.percentage)) + '</td>'
             : '') +
         '</tr>'
       );
@@ -1906,7 +1906,7 @@
 
     var legendHtml = showInstitute && instMeta.uniqueInsts && instMeta.uniqueInsts.length
       ? '<div class="rk-print-legend" style="margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:5px;">' +
-          '<span style="font-family:' + fontUi + ';font-size:9.5px;font-weight:800;text-transform:uppercase;color:#1F3D2B;margin-right:3px;">Institutes:</span>' +
+          '<span style="font-family:' + fontUi + ';font-size:9.5px;font-weight:800;text-transform:uppercase;color:#102038;margin-right:3px;">Institutes:</span>' +
           instMeta.uniqueInsts.map(function (inst) {
             var st = instMeta.instColorMap[inst];
             return '<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:' + st.bg + ';border:1px solid ' + st.border + ';color:' + st.text + ';font-family:' + fontSi + ';font-size:9.5px;font-weight:700;">' +
@@ -1916,10 +1916,10 @@
       : '';
 
     var sheetFooterHtml =
-      '<div class="rk-print-footer" style="margin-top:10px;background:#FBF7EC;border:1px solid #D8E2D0;border-top:1.5px solid #C9953A;border-radius:10px;padding:6px 12px;font-family:' + fontUi + ';font-size:9.5px;font-weight:700;color:#1F3D2B;">' +
+      '<div class="rk-print-footer" style="margin-top:10px;background:#FFF8F9;border:1px solid #F5C2CB;border-top:1.5px solid #C81E3A;border-radius:10px;padding:6px 12px;font-family:' + fontUi + ';font-size:9.5px;font-weight:700;color:#102038;">' +
         '<table style="width:100%;border-collapse:collapse;"><tr>' +
-          '<td style="text-align:left;"><span style="color:#2F5A40;font-weight:800;">WhatsApp:</span> ' + esc(phone) + '</td>' +
-          '<td style="text-align:right;color:#6B7568;">Generated on ' + esc(todayLabel) + ' &nbsp;·&nbsp; <span style="color:#1F3D2B;font-weight:800;">Total: ' + esc(rows.length) + ' Students</span></td>' +
+          '<td style="text-align:left;"><span style="color:#C81E3A;font-weight:800;">WhatsApp:</span> ' + esc(phone) + '</td>' +
+          '<td style="text-align:right;color:#64748B;">Generated on ' + esc(todayLabel) + ' &nbsp;·&nbsp; <span style="color:#102038;font-weight:800;">Total: ' + esc(rows.length) + ' Students</span></td>' +
         '</tr></table>' +
       '</div>';
 
@@ -1991,7 +1991,7 @@
         '<div class="font-extrabold text-sm">Ranking Database Tables Not Installed Yet</div>' +
         '<p class="text-xs leading-relaxed">Run <code class="px-1.5 py-0.5 rounded bg-white border border-amber-200 font-mono">public/portal/sql/consolidated-portal-fix.sql</code> (or <code class="px-1.5 py-0.5 rounded bg-white border border-amber-200 font-mono">public/portal/sql/ranking-system.sql</code>) in Supabase Dashboard → SQL Editor to unlock Ranking Groups, Student Institute filtering, and Published Student Rankings. Meanwhile, you can use <strong>Single Exam Rankings</strong> (for MCQ) or the <strong>30-Student Sample Preview</strong>.</p>' +
         '<div class="flex flex-wrap gap-2 pt-1">' +
-          '<button type="button" onclick="rankingPortal.reload()" class="px-3.5 py-2 rounded-xl bg-[#1F3D2B] text-[#FBF7EC] text-xs font-bold">Retry Connection</button>' +
+          '<button type="button" onclick="rankingPortal.reload()" class="px-3.5 py-2 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold">Retry Connection</button>' +
           '<button type="button" onclick="rankingPortal.setTab(\'demo\')" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-xs font-bold">Open 30-Student Sample Preview</button>' +
         '</div>' +
       '</div>'
@@ -2004,7 +2004,7 @@
         '<div class="font-extrabold text-sm">Could Not Load Rankings</div>' +
         '<p class="text-xs leading-relaxed">' + esc(msg) + '</p>' +
         '<div class="flex flex-wrap gap-2 pt-1">' +
-          '<button type="button" onclick="rankingPortal.reload()" class="px-3.5 py-2 rounded-xl bg-[#1F3D2B] text-[#FBF7EC] text-xs font-bold">Retry Connection</button>' +
+          '<button type="button" onclick="rankingPortal.reload()" class="px-3.5 py-2 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold">Retry Connection</button>' +
         '</div>' +
       '</div>'
     );
@@ -2018,7 +2018,7 @@
     var tabBtn = function (id, label) {
       var on = R.tab === id;
       return '<button type="button" onclick="rankingPortal.setTab(\'' + id + '\')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ' +
-        (on ? 'bg-[#1F3D2B] text-[#FBF7EC] shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50') + '">' + label + '</button>';
+        (on ? 'bg-[#102038] text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50') + '">' + label + '</button>';
     };
 
     var topBar =
@@ -2034,10 +2034,10 @@
           '<button type="button" onclick="rankingPortal.printSheet()" title="Print clean A4 ranking sheet" class="px-3 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">' +
             '<i data-lucide="printer" class="w-4 h-4"></i> Print' +
           '</button>' +
-          '<button type="button" onclick="rankingPortal.printSheet()" title="Open Print / Save as PDF A4 layout" class="px-4 py-2.5 rounded-xl bg-[#2F5A40] hover:bg-[#1F3D2B] text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center gap-2">' +
+          '<button type="button" onclick="rankingPortal.printSheet()" title="Open Print / Save as PDF A4 layout" class="px-4 py-2.5 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center gap-2">' +
             '<i data-lucide="file-down" class="w-4 h-4"></i> PDF' +
           '</button>' +
-          '<button type="button" onclick="rankingPortal.exportPng()" class="px-4 py-2.5 rounded-xl bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC] text-xs sm:text-sm font-bold shadow-sm inline-flex items-center gap-2">' +
+          '<button type="button" onclick="rankingPortal.exportPng()" class="px-4 py-2.5 rounded-xl bg-[#102038] hover:bg-[#1B2E4B] text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center gap-2">' +
             '<i data-lucide="image-down" class="w-4 h-4"></i> PNG' +
           '</button>' +
           '<button type="button" onclick="rankingPortal.exportCsv()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm inline-flex items-center gap-2">' +
@@ -2052,7 +2052,7 @@
           tabBtn('demo', '30-Student Sample Preview') +
         '</div>' +
         (R.tab === 'groups' && !R.setupMissing
-          ? '<button type="button" onclick="rankingPortal.openGroupModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2">' +
+          ? '<button type="button" onclick="rankingPortal.openGroupModal()" class="px-4 py-2 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2">' +
               '<i data-lucide="plus" class="w-4 h-4"></i> New Ranking Group' +
             '</button>'
           : '') +
@@ -2068,10 +2068,10 @@
       if (R.groups.length >= 2) {
         if (R.checkedGroupIds.length >= 2) {
           multiBar =
-            '<div class="mb-2.5 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">' +
-              '<div class="text-xs font-extrabold text-emerald-900">' + R.checkedGroupIds.length + ' groups selected</div>' +
+            '<div class="mb-2.5 p-3 rounded-2xl bg-[#FFF8F9] border border-[#F5C2CB] flex items-center justify-between gap-2">' +
+              '<div class="text-xs font-extrabold text-[#102038]">' + R.checkedGroupIds.length + ' groups selected</div>' +
               '<div class="flex items-center gap-1.5">' +
-                '<button type="button" onclick="rankingPortal.activateMultiGroup()" class="px-3 py-1.5 rounded-xl bg-[#2F5A40] hover:bg-[#1F3D2B] text-white text-xs font-bold shadow-xs">' +
+                '<button type="button" onclick="rankingPortal.activateMultiGroup()" class="px-3 py-1.5 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold shadow-xs">' +
                   (R.multiActive ? 'Recompute' : 'Combine (' + R.checkedGroupIds.length + ')') +
                 '</button>' +
                 '<button type="button" onclick="rankingPortal.clearCheckedGroups()" class="px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white">Clear</button>' +
@@ -2088,7 +2088,7 @@
           ? '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3">' +
               '<p class="text-sm font-bold text-slate-700">No Ranking Groups Yet</p>' +
               '<p class="text-xs text-slate-500">Create a group (e.g. "2028 A/L – Unit 1 Paper") to combine multiple sittings or mix MCQ & PDF exams.</p>' +
-              '<button type="button" onclick="rankingPortal.openGroupModal()" class="px-4 py-2 rounded-xl bg-[#1F3D2B] text-[#FBF7EC] text-xs font-bold">+ Create First Group</button>' +
+              '<button type="button" onclick="rankingPortal.openGroupModal()" class="px-4 py-2 rounded-xl bg-[#C81E3A] hover:bg-[#9E142B] text-white text-xs font-bold">+ Create First Group</button>' +
             '</div>'
           : multiBar + '<div class="space-y-2.5">' + R.groups.map(function (g) {
               var active = !R.multiActive && g.id === R.selectedGroupId;
@@ -2096,11 +2096,11 @@
               var exCount = (g.ranking_group_exams || []).length;
               return (
                 '<div onclick="rankingPortal.selectGroup(\'' + esc(g.id) + '\')" class="cursor-pointer rounded-2xl border p-4 transition ' +
-                  (active ? 'bg-[#FBF7EC] border-[#1F3D2B] shadow-sm ring-1 ring-[#1F3D2B]'
-                    : (R.multiActive && isChecked ? 'bg-emerald-50/70 border-emerald-400 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300')) + '">' +
+                  (active ? 'bg-[#FFF8F9] border-[#C81E3A] shadow-sm ring-1 ring-[#C81E3A]'
+                    : (R.multiActive && isChecked ? 'bg-[#FCECEF]/70 border-[#C81E3A] shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300')) + '">' +
                   '<div class="flex items-start justify-between gap-2">' +
                     '<div class="flex items-start gap-2 min-w-0">' +
-                      '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' onclick="event.stopPropagation(); rankingPortal.toggleCheckGroup(\'' + esc(g.id) + '\')" title="Select to combine multiple groups" class="mt-0.5 w-4 h-4 accent-[#2F5A40] rounded shrink-0 cursor-pointer" />' +
+                      '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' onclick="event.stopPropagation(); rankingPortal.toggleCheckGroup(\'' + esc(g.id) + '\')" title="Select to combine multiple groups" class="mt-0.5 w-4 h-4 accent-[#C81E3A] rounded shrink-0 cursor-pointer" />' +
                       '<div class="font-extrabold text-sm text-slate-900 leading-snug break-words">' + esc(g.title) + '</div>' +
                     '</div>' +
                     '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ' + (g.is_published ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-500') + '">' +
@@ -2122,10 +2122,10 @@
       var controlsBar = '';
       if (snap.isMulti) {
         controlsBar =
-          '<div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm space-y-3">' +
+          '<div class="bg-white rounded-2xl border border-[#F5C2CB] p-4 shadow-sm space-y-3">' +
             '<div class="flex flex-wrap items-start justify-between gap-3">' +
               '<div>' +
-                '<div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#2F5A40]">Multi-Group Combined Ranking</div>' +
+                '<div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#C81E3A]">Multi-Group Combined Ranking</div>' +
                 '<div class="font-extrabold text-base text-slate-900 mt-0.5">' + esc(snap.title) + '</div>' +
                 '<div class="text-xs text-slate-500 mt-0.5">' + esc(snap.subtitle) + ' · ' + snap.totalParticipants + ' unique student(s)</div>' +
               '</div>' +
@@ -2144,7 +2144,7 @@
                 '<option value="latest" ' + (R.multiAttemptRule === 'latest' ? 'selected' : '') + '>Attempt: Latest Attempt</option>' +
               '</select>' +
               '<label class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">' +
-                '<input type="checkbox" ' + (R.multiTieBreaker ? 'checked' : '') + ' onchange="rankingPortal.setMultiOption(\'tie\', this.checked)" class="accent-[#2F5A40]" /> Faster time breaks ties' +
+                '<input type="checkbox" ' + (R.multiTieBreaker ? 'checked' : '') + ' onchange="rankingPortal.setMultiOption(\'tie\', this.checked)" class="accent-[#C81E3A]" /> Faster time breaks ties' +
               '</label>' +
             '</div>' +
           '</div>';
@@ -2195,7 +2195,7 @@
         '<div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-wrap items-center gap-3 no-print">' +
           '<div class="flex-1 min-w-[220px]">' +
             '<label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Select MCQ or PDF Exam</label>' +
-            '<select onchange="rankingPortal.selectSingleExam(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 outline-none focus:border-[#1F3D2B]">' +
+            '<select onchange="rankingPortal.selectSingleExam(this.value)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-bold text-slate-800 outline-none focus:border-[#C81E3A]">' +
               (catalog.length ? catalog.map(function (c) {
                 var k = c.exam_type + ':' + c.exam_id;
                 return '<option value="' + esc(k) + '" ' + (R.singleKey === k ? 'selected' : '') + '>[' + esc(c.exam_type) + '] ' + esc(c.title) + '</option>';
@@ -2211,7 +2211,7 @@
             '</select>' +
           '</div>' +
           '<label class="flex items-center gap-2 mt-4 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">' +
-            '<input type="checkbox" ' + (R.singleTieBreaker ? 'checked' : '') + ' onchange="rankingPortal.setSingleOption(\'tie\', this.checked)" class="accent-[#2F5A40]" /> Faster time breaks ties' +
+            '<input type="checkbox" ' + (R.singleTieBreaker ? 'checked' : '') + ' onchange="rankingPortal.setSingleOption(\'tie\', this.checked)" class="accent-[#C81E3A]" /> Faster time breaks ties' +
           '</label>' +
         '</div>';
 
@@ -2226,9 +2226,9 @@
     } else {
       body =
         '<div class="space-y-4">' +
-          '<div class="rounded-2xl bg-[#FBF7EC] border border-[#E4EBDD] p-4 flex flex-wrap items-center justify-between gap-3 no-print">' +
-            '<div class="text-xs sm:text-sm font-semibold text-[#1F3D2B]"><strong>Sample Sandbox (30 Students · 3 Institutes):</strong> Test Sinhala/English rendering, tie handling (#2 = #2 -> #4), multi-filters, and A4 Print / Save PDF, PNG, or CSV output.</div>' +
-            '<span class="px-3 py-1 rounded-full bg-white text-xs font-extrabold text-[#2F5A40]">' + snap.totalParticipants + ' Participants</span>' +
+          '<div class="rounded-2xl bg-[#FFF8F9] border border-[#F5C2CB] p-4 flex flex-wrap items-center justify-between gap-3 no-print">' +
+            '<div class="text-xs sm:text-sm font-semibold text-[#102038]"><strong>Sample Sandbox (30 Students · 3 Institutes):</strong> Test Sinhala/English rendering, tie handling (#2 = #2 -> #4), multi-filters, and A4 Print / Save PDF, PNG, or CSV output.</div>' +
+            '<span class="px-3 py-1 rounded-full bg-white text-xs font-extrabold text-[#C81E3A]">' + snap.totalParticipants + ' Participants</span>' +
           '</div>' +
           filtersBarHtml(snap.filters, visibleRows.length) +
           '<div id="rk-results-host" class="space-y-4">' +

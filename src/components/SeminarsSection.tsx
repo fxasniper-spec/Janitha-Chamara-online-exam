@@ -3,12 +3,18 @@ import { ArrowRight, Check, FileSpreadsheet, GraduationCap, MonitorPlay } from '
 import { SEMINAR_TRACKS, SITE_BRAND } from '../config/siteContent';
 
 interface SeminarsSectionProps {
+  examYear: string;
+  batchSuffix: string;
   onRegisterClick: () => void;
 }
 
 const TRACK_ICONS = [GraduationCap, FileSpreadsheet, MonitorPlay];
 
-export const SeminarsSection: React.FC<SeminarsSectionProps> = ({ onRegisterClick }) => {
+export const SeminarsSection: React.FC<SeminarsSectionProps> = ({
+  examYear,
+  batchSuffix,
+  onRegisterClick,
+}) => {
   return (
     <section
       id="seminars"
@@ -24,7 +30,7 @@ export const SeminarsSection: React.FC<SeminarsSectionProps> = ({ onRegisterClic
             id="seminars-heading"
             className="mt-2 text-[28px] sm:text-[36px] font-extrabold tracking-[-0.02em] text-[#102038] leading-[1.15]"
           >
-            Built for 2028 A/L Accounting Mastery
+            Built for {examYear} {batchSuffix} Accounting Mastery
           </h2>
           <p className="sinhala-crisp mt-2.5 text-[15px] text-slate-600">
             සිද්ධාන්ත, විශේෂ සම්මන්ත්‍රණ සහ මාර්ගගත විභාග ඇගයීම් එකම පද්ධතියකින්.
@@ -35,6 +41,7 @@ export const SeminarsSection: React.FC<SeminarsSectionProps> = ({ onRegisterClic
           {SEMINAR_TRACKS.map((track, idx) => {
             const Icon = TRACK_ICONS[idx % TRACK_ICONS.length];
             const isPortalCard = track.id === 'online-exam-portal';
+            const displayTitle = track.title.replace(/^2028\s*A\/L\b/i, `${examYear} ${batchSuffix}`);
 
             return (
               <article
@@ -52,7 +59,7 @@ export const SeminarsSection: React.FC<SeminarsSectionProps> = ({ onRegisterClic
                   </div>
 
                   <h3 className="mt-5 text-[19px] font-extrabold tracking-tight text-[#102038]">
-                    {track.title}
+                    {displayTitle}
                   </h3>
                   <p className="sinhala-crisp mt-1 text-[13px] font-semibold text-[#7F1228]">
                     {track.sinhalaSubtitle}

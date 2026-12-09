@@ -87,7 +87,7 @@ export const Navbar: React.FC = () => {
             href={SITE_BRAND.portalHref}
             className="hidden sm:inline-flex items-center justify-center whitespace-nowrap rounded-full border border-slate-300 bg-white px-5 py-2 text-[14px] font-semibold text-[#102038] shadow-[0_2px_8px_rgba(16,32,56,0.04)] transition-all duration-200 hover:border-[#C81E3A] hover:bg-[#FCECEF]/50 hover:text-[#C81E3A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C81E3A]"
           >
-            Enroll Today
+            Log in
           </a>
 
           <button
@@ -135,7 +135,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setMobileOpen(false)}
               className="inline-flex w-full items-center justify-center rounded-full bg-[#C81E3A] px-5 py-2.5 text-[14.5px] font-bold text-white shadow-sm transition-colors hover:bg-[#9E142D]"
             >
-              Enroll Today
+              Log in
             </a>
           </div>
         </div>

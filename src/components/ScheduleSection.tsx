@@ -1,17 +1,25 @@
 import React, { useState } from 'react';
 import { ArrowRight, CalendarClock, CheckCircle2, Globe, MapPin } from 'lucide-react';
-import { CLASS_SCHEDULES, ScheduleClassItem, SITE_BRAND } from '../config/siteContent';
+import { ScheduleClassItem, SITE_BRAND } from '../config/siteContent';
 
 interface ScheduleSectionProps {
+  examYear: string;
+  batchSuffix: string;
+  schedules: ScheduleClassItem[];
   onSelectCenter: (centerId: ScheduleClassItem['id']) => void;
 }
 
 type FilterMode = 'ALL' | 'Physical' | 'Online';
 
-export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ onSelectCenter }) => {
+export const ScheduleSection: React.FC<ScheduleSectionProps> = ({
+  examYear,
+  batchSuffix,
+  schedules,
+  onSelectCenter,
+}) => {
   const [filter, setFilter] = useState<FilterMode>('ALL');
 
-  const filteredClasses = CLASS_SCHEDULES.filter((item) =>
+  const filteredClasses = schedules.filter((item) =>
     filter === 'ALL' ? true : item.mode === filter
   );
 
@@ -21,7 +29,7 @@ export const ScheduleSection: React.FC<ScheduleSectionProps> = ({ onSelectCenter
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <p className="text-[12px] font-bold tracking-[0.14em] text-[#C81E3A] uppercase">
-              2028 A/L TIMETABLE
+              {examYear} {batchSuffix} TIMETABLE
             </p>
             <h2
               id="schedule-heading"

@@ -6,24 +6,24 @@
 
   var shared = window.sampleSiteConfig || window.SITE_CONFIG || {};
   var SITE_CONFIG = {
-    teacherName: shared.teacherName || 'ගුරුවරයාගේ නම',
-    teacherNameUpper: shared.teacherName || 'ගුරුවරයාගේ නම',
-    subject: shared.subject || 'විෂය නාමය',
-    qualification: shared.courseTitle || 'විෂය නාමය — සිද්ධාන්ත සහ පුනරීක්ෂණ',
-    subtitle: shared.tagline || 'ගුරුවරයාගේ නම — විශ්වාසනීය මාර්ගගත ඉගැන්වීම',
-    monogram: shared.monogramLeft || 'ව',
-    heroTag: shared.heroTag || shared.subject || 'විෂය නාමය',
-    heroHeadline: shared.heroHeadline || 'මාර්ගගත පන්ති සහ විභාග පද්ධතිය',
-    heroSublineAccent: shared.heroSublineAccent || 'සිද්ධාන්ත',
+    teacherName: shared.teacherName || 'JANITHA CHAMARA',
+    teacherNameUpper: shared.teacherName || 'JANITHA CHAMARA',
+    subject: shared.subject || '2028 A/L ACCOUNTING',
+    qualification: shared.courseTitle || '2028 A/L ACCOUNTING — Seminar & Regular Classes',
+    subtitle: shared.tagline || '2028 A/L ACCOUNTING · Online Examination Portal',
+    monogram: shared.monogramLeft || 'J',
+    heroTag: shared.heroTag || shared.subject || '2028 A/L ACCOUNTING',
+    heroHeadline: shared.heroHeadline || '2028 A/L Accounting — Online Classes & Exam Portal',
+    heroSublineAccent: shared.heroSublineAccent || 'Theory & Revision',
     speechBubble: shared.speechBubble || 'පැහැදිලි මඟපෙන්වීම සමඟ විශිෂ්ට ප්‍රතිඵල',
-    topicChips: Array.isArray(shared.topicChips) ? shared.topicChips : ['ඒකකය 01', 'ඒකකය 02', 'ඒකකය 03', 'ඒකකය 04', 'පුනරීක්ෂණ', 'සිද්ධාන්ත'],
-    aboutTitle: shared.aboutTitle || shared.teacherName || 'ගුරුවරයාගේ නම',
-    aboutDegree: shared.aboutDegree || shared.tagline || 'විෂය නාමය — විශ්වාසනීය මාර්ගගත ඉගැන්වීම',
+    topicChips: Array.isArray(shared.topicChips) ? shared.topicChips : ['Accounting Basics', 'Financial Statements', 'Partnerships', 'Company Accounts', 'Costing', 'Past Papers'],
+    aboutTitle: shared.aboutTitle || shared.teacherName || 'JANITHA CHAMARA',
+    aboutDegree: shared.aboutDegree || shared.tagline || '2028 A/L ACCOUNTING · Online Examination Portal',
     aboutBio: shared.aboutBio || '',
-    copyrightText: shared.copyrightText || '© ගුරුවරයාගේ නම. සියලුම හිමිකම් ඇවිරිණි.',
-    instituteBadges: Array.isArray(shared.instituteBadges) ? shared.instituteBadges : ['ආයතන ලාංඡනය 01', 'ආයතන ලාංඡනය 02'],
-    heroCutoutPhoto: shared.heroCutoutPhoto || shared.fallbackPhoto || './assets/teacher-placeholder.svg',
-    portalPhoto: shared.portalPhoto || shared.fallbackPhoto || './assets/teacher-placeholder.svg',
+    copyrightText: shared.copyrightText || '© 2026 JANITHA CHAMARA ACCOUNTING',
+    instituteBadges: Array.isArray(shared.instituteBadges) ? shared.instituteBadges : ['Insitha - Panadura', 'Ryder - Thalpitiya'],
+    heroCutoutPhoto: shared.heroCutoutPhoto || shared.fallbackPhoto || '/assets/janitha-hero-lecturer.png',
+    portalPhoto: shared.portalPhoto || shared.fallbackPhoto || '/assets/janitha-hero-lecturer.png',
     links: {
       signIn: './portal/index.html',
       classModules: './portal/index.html?section=modules',
@@ -35,9 +35,9 @@
 
   window.FRONTPAGE_CONFIG = SITE_CONFIG;
 
-  var contactPhoneDisplay = shared.phone || '07X XXX XXXX';
+  var contactPhoneDisplay = shared.phone || '076 7133 770 | 071 763 3770';
   var isPlaceholderPhone = !contactPhoneDisplay || /X/i.test(contactPhoneDisplay);
-  var contactPhoneTel = isPlaceholderPhone ? '' : contactPhoneDisplay.replace(/\s+/g, '');
+  var contactPhoneTel = isPlaceholderPhone ? '' : contactPhoneDisplay.split('|')[0].replace(/\s+/g, '');
   var rawWaDigits = String(shared.whatsappNumber || '').replace(/[^\d]/g, '');
   var contactWhatsAppHref = (shared.whatsappUrl && shared.whatsappUrl !== '#')
     ? shared.whatsappUrl

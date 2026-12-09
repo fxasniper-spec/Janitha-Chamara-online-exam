@@ -110,10 +110,10 @@
     return ['live', 'bg-emerald-50 text-emerald-700'];
   }
   var CARD = 'bg-white rounded-2xl border border-slate-200/80 shadow-sm';
-  var INP = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#1F3D2B] bg-white';
+  var INP = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#C81E3A] bg-white';
   var LAB = 'block text-xs font-bold uppercase text-slate-600 mb-1';
   function btn(label, fn, cls) { return '<button type="button" onclick="' + fn + '" class="px-3.5 py-2 rounded-xl text-xs font-bold ' + (cls || 'border border-slate-300 text-slate-700 hover:bg-slate-50') + '">' + label + '</button>'; }
-  var BLUE = 'bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC]', RED = 'border border-rose-200 text-rose-600 hover:bg-rose-50';
+  var BLUE = 'bg-[#C81E3A] hover:bg-[#9E142B] text-white', RED = 'border border-rose-200 text-rose-600 hover:bg-rose-50';
 
   async function fetchPdfExams(client) {
     var cols = ['id', 'title', 'subject', 'grade', 'duration_min', 'question_count', 'marks_per_question', 'negative_marks', 'option_count', 'exam_year_id', 'target_batches', 'exam_code', 'pdf_path', 'pdf_size', 'external_pdf_url', 'starts_at', 'ends_at', 'is_published', 'review_mode', 'answers_released', 'max_attempts', 'created_at'];
@@ -294,8 +294,8 @@
       '<div class="p-5 sm:p-6">' +
         '<div class="flex items-center justify-between gap-2 mb-3">' +
           '<div class="flex items-center gap-1.5 min-w-0 flex-wrap">' +
-            '<span class="px-2 py-0.5 rounded-md bg-[#F1E2BE] border border-[#C9953A]/35 text-[#1F3D2B] text-[11px] font-extrabold uppercase tracking-wide shrink-0">PDF</span>' +
-            (e.subject ? '<span class="px-2.5 py-0.5 rounded-lg bg-[#F3EEDC] text-[#2F5A40] text-xs font-bold truncate max-w-[160px]">' + esc(e.subject) + '</span>' : '') +
+            '<span class="px-2 py-0.5 rounded-md bg-[#FCECEF] border border-[#F5C2CB] text-[#102038] text-[11px] font-extrabold uppercase tracking-wide shrink-0">PDF</span>' +
+            (e.subject ? '<span class="px-2.5 py-0.5 rounded-lg bg-[#102038]/8 text-[#102038] text-xs font-bold truncate max-w-[160px]">' + esc(e.subject) + '</span>' : '') +
             (e.grade ? '<span class="text-xs font-semibold text-slate-500">' + esc(e.grade) + '</span>' : '') +
           '</div>' +
           '<span class="shrink-0 px-2.5 py-1 rounded-full text-xs font-bold ' + st[1] + '">' + L('st_' + st[0]) + '</span>' +
@@ -320,7 +320,7 @@
             return chip(ma === null ? 'Attempts: Unlimited' : ('Max ' + ma + (ma === 1 ? ' attempt' : ' attempts')));
           })() +
           chip(L('code') + ': <span class="font-mono">' + esc(e.exam_code) + '</span>') +
-          (e.external_pdf_url ? '<span class="px-2.5 py-1 rounded-lg bg-[#E4EBDD] text-[#1F3D2B]">CDN PDF</span>' : '') +
+          (e.external_pdf_url ? '<span class="px-2.5 py-1 rounded-lg bg-[#FCECEF] border border-[#F5C2CB] text-[#102038]">CDN PDF</span>' : '') +
           '<span class="px-2.5 py-1 rounded-lg ' + (ok ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700') + '">' + L('keyp') + ' ' + o.keys_set + '/' + e.question_count + '</span>' +
           getAnswerReleaseBadge(e) +
           chip(o.submitted + ' ' + L('submitted')) +
@@ -468,8 +468,8 @@
         '<p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Choosing <strong>After exam period ends</strong> unlocks answers automatically once the closing time passes, or anytime you click <strong>Release Answers</strong> on the exam card.</p>' +
       '</div>' +
       '<div id="px-rel-wrap" class="' + (showRel ? '' : 'hidden ') + 'pt-1">' +
-        '<label class="inline-flex items-center gap-2 text-xs font-bold text-[#1F3D2B] cursor-pointer">' +
-          '<input id="px-rel" type="checkbox" ' + (answersReleased ? 'checked ' : '') + 'class="w-4 h-4 accent-[#1F3D2B] rounded" />' +
+        '<label class="inline-flex items-center gap-2 text-xs font-bold text-[#102038] cursor-pointer">' +
+          '<input id="px-rel" type="checkbox" ' + (answersReleased ? 'checked ' : '') + 'class="w-4 h-4 accent-[#C81E3A] rounded" />' +
           '<span>' + L('f_rel_now') + '</span>' +
         '</label>' +
       '</div>' +
@@ -494,7 +494,7 @@
       targetPickerHtml =
         '<div class="flex items-center justify-between mb-1.5">' +
           '<label class="' + LAB + ' mb-0">' + L('f_targets') + '</label>' +
-          '<div class="flex items-center gap-2 text-[11px] font-bold text-[#2F5A40]">' +
+          '<div class="flex items-center gap-2 text-[11px] font-bold text-[#C81E3A]">' +
             '<button type="button" onclick="window.__classproExamTargets.selectAll(\'px-targets\', true)" class="hover:underline">All</button>' +
             '<span class="text-slate-300">|</span>' +
             '<button type="button" onclick="window.__classproExamTargets.selectAll(\'px-targets\', false)" class="hover:underline text-slate-500">Clear</button>' +
@@ -580,6 +580,7 @@
   async function uploadPdfToR2(file) {
     var token = await getAccessToken();
     var formData = new FormData();
+    formData.append('folder', 'exam-pdfs');
     formData.append('file', file, file.name || 'exam.pdf');
 
     var resp = await fetch('/api/r2/upload', {
@@ -941,7 +942,7 @@
     (r.data || []).forEach(function (k) { S.draft[k.q_no] = k.correct; S.saved[k.q_no] = true; });
     S.view = 'key'; refreshAdminRoute(); scrollTopPortal();
   }
-  function optCls(sel) { return 'h-11 w-11 rounded-xl border-2 font-extrabold text-sm ' + (sel ? 'bg-[#1F3D2B] border-[#1F3D2B] text-[#FBF7EC]' : 'border-slate-300 text-slate-700 hover:border-[#2F5A40]'); }
+  function optCls(sel) { return 'h-11 w-11 rounded-xl border-2 font-extrabold text-sm ' + (sel ? 'bg-[#C81E3A] border-[#C81E3A] text-white' : 'border-slate-300 text-slate-700 hover:border-[#C81E3A]'); }
   function rowHtml(e, q) {
     var h = '<span class="w-9 shrink-0 text-sm font-extrabold text-slate-500">' + q + '</span><div class="flex flex-wrap gap-1.5">';
     for (var o = 1; o <= e.option_count; o++) h += '<button type="button" onclick="pdfx.pick(' + q + ',' + o + ')" class="' + optCls(S.draft[q] === o) + '">' + LET[o - 1] + '</button>';
@@ -1008,9 +1009,14 @@
   async function openPdf(id) {
     var e = byId(id); if (!e) return;
     var w = window.open('', '_blank');
+    var rawPath = String(e.external_pdf_url || e.pdf_path || '').trim();
     var directUrl = isValidHttpsUrl(e.external_pdf_url)
       ? e.external_pdf_url
-      : (isValidHttpsUrl(e.pdf_path) ? e.pdf_path : '');
+      : (isValidHttpsUrl(e.pdf_path)
+          ? e.pdf_path
+          : (typeof window.__resolveR2MediaUrl === 'function' && /^(exam-pdfs|uploads)\/[a-zA-Z0-9._-]+$/.test(rawPath)
+              ? window.__resolveR2MediaUrl(rawPath)
+              : ''));
     if (directUrl) {
       if (w) w.location = directUrl; else showToast('Please allow pop-ups to open the PDF.', 'error');
       return;
@@ -1024,7 +1030,7 @@
   function link(e) { return location.origin + location.pathname + '?exam=' + encodeURIComponent(e.exam_code); }
   function pub(id) {
     var e = byId(id), o = ovOf(id);
-    var share = e.is_published ? '<div class="rounded-xl bg-[#FBF7EC] border border-[#E4EBDD] p-3 space-y-2">' +
+    var share = e.is_published ? '<div class="rounded-xl bg-[#FFF8F9] border border-[#F5C2CB] p-3 space-y-2">' +
       '<div><div class="' + LAB + '">' + L('link') + '</div><div class="flex gap-2"><input readonly id="px-link" value="' + esc(link(e)) + '" class="' + INP + ' text-xs" />' + btn(L('copy'), "pdfx.copy('px-link')") + '</div></div>' +
       '<div><div class="' + LAB + '">' + L('code') + '</div><div class="flex gap-2"><input readonly id="px-codev" value="' + esc(e.exam_code) + '" class="' + INP + ' font-mono tracking-widest text-lg font-extrabold" />' + btn(L('copy'), "pdfx.copy('px-codev')") + '</div></div></div>' : '';
     openCustomModal('<div class="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl space-y-3.5">' +

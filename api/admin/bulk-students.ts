@@ -262,7 +262,7 @@ export async function POST(request: Request): Promise<Response> {
       (defaultYearRec ? `${defaultYearRec.year} A/L` : '2026 A/L');
     const defaultInstitute = cleanString(body.default_institute, 120);
 
-    // Load existing students to prevent duplicates and pick safe per-batch SM{YY}{NNN} codes if blank
+    // Load existing students to prevent duplicates and pick safe per-batch JC{YY}{NNN} codes if blank
     const existingIds = new Set<string>();
     const existingNameBirthdays = new Set<string>();
     const seqMaxByYy = new Map<string, number>();
@@ -289,7 +289,7 @@ export async function POST(request: Request): Promise<Response> {
       if (row.name && bday) {
         existingNameBirthdays.add(`${String(row.name).trim().toLowerCase()}|${bday}`);
       }
-      const smMatch = /^SM(\d{2})(\d+)$/.exec(sid);
+      const smMatch = /^JC(\d{2})(\d+)$/.exec(sid);
       if (smMatch) {
         const yy = smMatch[1];
         const tail = Number.parseInt(smMatch[2], 10);
@@ -317,7 +317,7 @@ export async function POST(request: Request): Promise<Response> {
       let candidate = '';
       do {
         seq += 1;
-        candidate = `SM${yy}${String(seq).padStart(3, '0')}`;
+        candidate = `JC${yy}${String(seq).padStart(3, '0')}`;
       } while (existingIds.has(candidate) || reservedExplicitCodes.has(candidate));
       seqMaxByYy.set(yy, seq);
       return candidate;

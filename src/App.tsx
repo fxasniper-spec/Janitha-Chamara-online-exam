@@ -3,18 +3,47 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from 'react';
+import { AboutSection } from './components/AboutSection';
+import { EnrollModal } from './components/EnrollModal';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { Navbar } from './components/Navbar';
+import { ScheduleSection } from './components/ScheduleSection';
+import { SeminarsSection } from './components/SeminarsSection';
+import { ScheduleClassItem } from './config/siteContent';
+
 export default function App() {
-  const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
-  params.set('v', '20261207k');
-  const portalSrc = `./portal/index.html?${params.toString()}`;
+  const [enrollOpen, setEnrollOpen] = useState(false);
+  const [selectedCenter, setSelectedCenter] = useState<ScheduleClassItem['id'] | undefined>(
+    undefined
+  );
+
+  const openEnrollModal = (centerId?: ScheduleClassItem['id']) => {
+    if (centerId) {
+      setSelectedCenter(centerId);
+    }
+    setEnrollOpen(true);
+  };
 
   return (
-    <main className="w-full min-h-dvh overflow-x-hidden overflow-y-auto bg-white flex flex-col">
-      <iframe
-        title="සලිදු මදුක්‍රිශාන් | මාර්ගගත විභාග ද්වාරය"
-        src={portalSrc}
-        className="w-full flex-1 min-h-dvh border-0 block"
+    <div className="min-h-dvh flex flex-col bg-white text-[#102038]">
+      <Navbar />
+
+      <main className="flex-1">
+        <HeroSection onRegisterClick={openEnrollModal} />
+        <AboutSection onEnrollClick={() => openEnrollModal()} />
+        <SeminarsSection onRegisterClick={() => openEnrollModal()} />
+        <ScheduleSection onSelectCenter={(id) => openEnrollModal(id)} />
+      </main>
+
+      <Footer />
+
+      <EnrollModal
+        isOpen={enrollOpen}
+        initialCenterId={selectedCenter}
+        onClose={() => setEnrollOpen(false)}
       />
-    </main>
+    </div>
   );
 }

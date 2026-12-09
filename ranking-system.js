@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN — COMPLETE RANKING SYSTEM
+   ONLINE EXAM PORTAL — COMPLETE RANKING SYSTEM
    Supports:
    1. Single-exam rankings for BOTH MCQ (papers/results) & PDF (pdf_exams/pdf_attempts)
    2. Combined Ranking Groups across multiple sittings & mixed exam types
@@ -388,8 +388,8 @@
       'Shashikala Rajapaksa'
     ];
     var institutes = [
-      { name: 'ගුරුමණ්ඩල', district: 'Colombo' },
-      { name: 'Znergy', district: 'Kandy' },
+      { name: 'ආයතනය 01', district: 'Colombo' },
+      { name: 'ආයතනය 02', district: 'Kandy' },
       { name: 'මාර්ගගත පන්ති', district: 'Gampaha' }
     ];
     // Intentional tie at 95 (ranks: 1, 2, 2, 4)

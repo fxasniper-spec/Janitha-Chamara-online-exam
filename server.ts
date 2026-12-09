@@ -775,23 +775,47 @@ async function startServer(): Promise<void> {
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
+    app.use('/public', express.static(distDir, { index: false }));
   } else {
     const hmrDisabled = process.env.DISABLE_HMR === 'true';
     if (hmrDisabled) {
       app.get('/@vite/client', (_req: Request, res: Response) => {
         res.type('application/javascript').send(
           [
+            'const __viteSheets = new Map();',
             'export class ErrorOverlay {}',
             'export function createHotContext() {',
             '  return { accept(){}, dispose(){}, prune(){}, invalidate(){}, decline(){}, on(){}, off(){}, send(){}, data: {} };',
             '}',
             'export function injectQuery(url) { return url; }',
-            'export function updateStyle() {}',
-            'export function removeStyle() {}',
+            'export function updateStyle(id, content) {',
+            '  if (typeof document === "undefined") return;',
+            '  let style = __viteSheets.get(id);',
+            '  if (!style) {',
+            '    style = document.createElement("style");',
+            '    style.setAttribute("type", "text/css");',
+            '    style.setAttribute("data-vite-dev-id", String(id));',
+            '    style.textContent = content;',
+            '    (document.head || document.documentElement).appendChild(style);',
+            '    __viteSheets.set(id, style);',
+            '  } else {',
+            '    style.textContent = content;',
+            '  }',
+            '}',
+            'export function removeStyle(id) {',
+            '  const style = __viteSheets.get(id);',
+            '  if (style) {',
+            '    style.remove();',
+            '    __viteSheets.delete(id);',
+            '  }',
+            '}',
           ].join('\n')
         );
       });
     }
+    const publicDir = path.resolve(__dirname, 'public');
+    app.use(express.static(publicDir, { index: false }));
+    app.use('/public', express.static(publicDir, { index: false }));
     const { createServer } = await import('vite');
     const vite = await createServer({
       server: {

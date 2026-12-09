@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN | SINHALA EXAM PORTAL - FULL BACKUP & RESTORE
+   ONLINE EXAM PORTAL - FULL BACKUP & RESTORE
    Replaces document.body MutationObserver with scoped 'classpro-rendered'
    event listener so exam timer ticks and OMR interactions trigger zero overhead.
    ===================================================================== */

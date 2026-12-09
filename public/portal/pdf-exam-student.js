@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN - PDF MCQ EXAM | STUDENT SIDE (Optimized for 200+ Concurrent Students & Supabase Free Plan)
+   ONLINE EXAM PORTAL - PDF MCQ EXAM | STUDENT SIDE (Optimized for 200+ Concurrent Students & Supabase Free Plan)
    Optimizations implemented:
    1. Persistent Browser PDF Caching (Cache API + IndexedDB LRU fallback) -> 0 bytes Storage egress on refreshes/re-opens
    2. External CDN PDF URL support -> bypasses Supabase 5 GB/mo egress when configured

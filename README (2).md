@@ -1,11 +1,11 @@
-# සලිදු මදුක්‍රිශාන් — උසස් පෙළ සිංහල මාර්ගගත විභාග ද්වාරය (Vercel + Supabase + Cloudflare R2)
+# Sample Online Class & Exam Portal Template (Vercel + Supabase + Cloudflare R2)
 
 An online examination and class management portal supporting timed MCQ exams, PDF-based MCQ exams, multi-institute & exam-year batch targeting, NIC auto-password creation, bulk CSV student import, WhatsApp result/login sharing, rankings & PDF/PNG/CSV exports, and manual backup/restore.
 
 ## Architecture & Key Files
 
 - **Public Landing Page:**
-  - `/index.html` — Main public landing page (`සලිදු මදුක්‍රිශාන් · උසස් පෙළ සිංහල`)
+  - `/index.html` — Main public landing page (`ගුරුවරයාගේ නම · විෂය නාමය`)
   - `/public/assets/css/theme.css`, `/public/assets/css/frontpage.css` & `/public/assets/css/sections.css` — Shared design tokens and landing page styling
   - `/public/assets/js/site-config.js`, `/public/assets/js/frontpage.js` & `/public/assets/js/sections.js` — Centralized site configuration, links, and WhatsApp inquiry defaults
   - `/public/assets/teacher-placeholder.svg` — Fallback instructor portrait SVG
@@ -29,9 +29,9 @@ An online examination and class management portal supporting timed MCQ exams, PD
    - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
    - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_ENDPOINT`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
 3. **Configure Browser Supabase Keys:**
-   Update `window.SITE_CONFIG.supabase` in `/public/assets/js/site-config.js` with your Supabase project's `url` and `publishableKey`.
+   Update `sampleSiteConfig.supabase` in `/public/assets/js/site-config.js` with your Supabase project's `url` and `publishableKey`.
 4. **Provision Supabase Database Schema & RPCs:**
    Run `/public/portal/sql/consolidated-portal-fix.sql` in the Supabase SQL Editor, and add your Admin user UUID to the `admins` table.
 5. **Customize Teacher / Institute Branding:**
-   - Update `window.SITE_CONFIG` in `/public/assets/js/site-config.js` (used across `/index.html`, `/portal/index.html`, and `ranking-export.js`).
-   - Sign in as Admin in `/portal/index.html` and review institutes (`ගුරුමණ්ඩල`, `Znergy`) & exam years under **Settings** & **Exam Years**.
+   - Update `sampleSiteConfig` in `/public/assets/js/site-config.js` (also aliased as `window.SITE_CONFIG`, used across `/index.html`, `/portal/index.html`, and `ranking-export.js`).
+   - Sign in as Admin in `/portal/index.html` and review institutes (`ආයතනය 01`, `ආයතනය 02`) & exam years under **Settings** & **Exam Years**.

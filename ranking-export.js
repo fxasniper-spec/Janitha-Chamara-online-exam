@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN — RANKING PDF & PNG EXPORTER
+   ONLINE EXAM PORTAL — RANKING PDF & PNG EXPORTER
    - Hero-matched A4 Portrait PDF + Single Long 1080px WhatsApp PNG
    - Optional transparent cutout teacher portrait standing over
      configurable monogram watermark
@@ -10,25 +10,25 @@
 (function () {
   'use strict';
 
-  var siteCfg = window.SITE_CONFIG || {};
+  var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
   var themeCfg = siteCfg.theme || {};
 
   /**
    * REUSABLE DESIGN TEMPLATE CONFIG
-   * Inherits brand defaults from window.SITE_CONFIG (public/assets/js/site-config.js).
+   * Inherits brand defaults from window.sampleSiteConfig (public/assets/js/site-config.js).
    */
   window.RANKING_TEMPLATE_CONFIG = {
-    subjectHeading: siteCfg.subject || 'උසස් පෙළ සිංහල',
-    teacherName: siteCfg.teacherName || 'සලිදු මදුක්‍රිශාන්',
-    teacherQualification: siteCfg.tagline || 'පරපුරක් එතෙර කළ විශ්වාසය',
-    teacherPhotoUrl: siteCfg.heroCutoutPhoto || '/assets/aistudio/WhatsApp_Image_2026-12-06_at_11.15.39_AM_bcab8cde.jpeg',
-    fallbackPhotoUrl: siteCfg.portalPhoto || '/assets/aistudio/WhatsApp_Image_2026-12-06_at_11.15.26_AM_620c924f.jpeg',
+    subjectHeading: siteCfg.subject || 'විෂය නාමය',
+    teacherName: siteCfg.teacherName || 'ගුරුවරයාගේ නම',
+    teacherQualification: siteCfg.tagline || 'ගුරුවරයාගේ නම — විශ්වාසනීය මාර්ගගත ඉගැන්වීම',
+    teacherPhotoUrl: siteCfg.heroCutoutPhoto || '/assets/teacher-placeholder.svg',
+    fallbackPhotoUrl: siteCfg.portalPhoto || '/assets/teacher-placeholder.svg',
     logoUrl: '', // Optional small emblem URL
-    monogramLeft: siteCfg.monogramLeft || 'ස',
+    monogramLeft: siteCfg.monogramLeft || 'ව',
     monogramRight: siteCfg.monogramRight != null ? siteCfg.monogramRight : '',
     websiteUrl: siteCfg.websiteUrl || '',
     resultsUrl: '',
-    whatsappNumber: siteCfg.phoneIntl || '+94 71 954 8350',
+    whatsappNumber: siteCfg.phoneIntl || '+94 7X XXX XXXX',
     congratsText: 'සියලුම සිසුන්ට උණුසුම් සුබපැතුම්!',
     colors: {
       creamBg: themeCfg.cream || '#FBF7EC',
@@ -416,12 +416,12 @@
 
         /* Right Hero Visual: Configurable monogram letter + Bottom-anchored Teacher Cutout */
         '<div style="width:' + (isPng ? '310px' : '256px') + ';height:' + h + 'px;flex-shrink:0;position:relative;overflow:visible;">' +
-          '<div style="position:absolute;left:-4px;top:6px;font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:' + letterBSize + 'px;line-height:0.86;color:' + c.yellow + ';opacity:0.28;z-index:1;user-select:none;">' + esc(cfg.monogramLeft || 'ස') + '</div>' +
+          '<div style="position:absolute;left:-4px;top:6px;font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:' + letterBSize + 'px;line-height:0.86;color:' + c.yellow + ';opacity:0.28;z-index:1;user-select:none;">' + esc(cfg.monogramLeft || 'ව') + '</div>' +
           (cfg.monogramRight
             ? '<div style="position:absolute;right:0px;top:24px;font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:' + letterSSize + 'px;line-height:0.86;color:' + c.green + ';opacity:0.22;z-index:1;user-select:none;">' + esc(cfg.monogramRight) + '</div>'
             : '') +
           (teacherImgUrl
-            ? '<img src="' + esc(teacherImgUrl) + '" alt="' + esc(cfg.teacherName || 'සලිදු මදුක්‍රිශාන්') + '" style="position:absolute;bottom:-14px;right:' + (isPng ? '22px' : '16px') + ';height:' + photoH + 'px;width:auto;max-width:' + (isPng ? '250px' : '215px') + ';object-fit:contain;z-index:2;filter:drop-shadow(0 10px 16px rgba(31,61,43,0.22));" />'
+            ? '<img src="' + esc(teacherImgUrl) + '" alt="' + esc(cfg.teacherName || 'ගුරුවරයාගේ නම') + '" style="position:absolute;bottom:-14px;right:' + (isPng ? '22px' : '16px') + ';height:' + photoH + 'px;width:auto;max-width:' + (isPng ? '250px' : '215px') + ';object-fit:contain;z-index:2;filter:drop-shadow(0 10px 16px rgba(31,61,43,0.22));" />'
             : '') +
         '</div>' +
       '</div>'
@@ -748,7 +748,7 @@
 
     var bgWatermark = !isFirst
       ? '<div style="position:absolute;right:24px;bottom:56px;pointer-events:none;user-select:none;z-index:0;line-height:0.85;opacity:0.10;">' +
-          '<span style="font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:250px;color:' + c.yellow + ';">' + esc(cfg.monogramLeft || 'ස') + '</span>' +
+          '<span style="font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:250px;color:' + c.yellow + ';">' + esc(cfg.monogramLeft || 'ව') + '</span>' +
           (cfg.monogramRight
             ? '<span style="font-family:\'Noto Serif Sinhala\',\'Noto Sans Sinhala\',sans-serif;font-weight:800;font-size:240px;color:' + c.green + ';margin-left:-14px;">' + esc(cfg.monogramRight) + '</span>'
             : '') +

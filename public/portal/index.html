@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>සලිදු මදුක්‍රිශාන් | මාර්ගගත විභාග ද්වාරය (Online Exam Portal)</title>
-  <meta name="description" content="උසස් පෙළ සිංහල — සලිදු මදුක්‍රිශාන් | Online MCQ &amp; PDF Examination Portal for G.C.E. A/L Sinhala Students" />
-  <meta property="og:title" content="සලිදු මදුක්‍රිශාන් | මාර්ගගත විභාග ද්වාරය" />
-  <meta property="og:description" content="උසස් පෙළ සිංහල — සලිදු මදුක්‍රිශාන් | Online MCQ &amp; PDF Examination Portal" />
+  <title>ගුරුවරයාගේ නම | මාර්ගගත විභාග ද්වාරය (Online Exam Portal)</title>
+  <meta name="description" content="විෂය නාමය — ගුරුවරයාගේ නම | Online MCQ &amp; PDF Examination Portal" />
+  <meta property="og:title" content="ගුරුවරයාගේ නම | මාර්ගගත විභාග ද්වාරය" />
+  <meta property="og:description" content="විෂය නාමය — ගුරුවරයාගේ නම | Online MCQ &amp; PDF Examination Portal" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3D2B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C9953A' font-family='Noto Sans Sinhala, sans-serif' font-size='36' font-weight='800'%3E%E0%B7%83%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F3D2B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23C9953A' font-family='Noto Sans Sinhala, sans-serif' font-size='36' font-weight='800'%3E%E0%B7%80%3C/text%3E%3C/svg%3E" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
@@ -93,7 +93,7 @@
     }
 
     /* =========================================================================
-       SALIDU MADUKRISHAN PORTAL DESIGN SYSTEM — WARM CREAM, FOREST GREEN & GOLD
+       ONLINE EXAM PORTAL DESIGN SYSTEM — WARM CREAM, FOREST GREEN & GOLD
        Cream: #FBF7EC | Cream-2: #F3EEDC | Paper: #FFFDF7
        Forest Green: #1F3D2B | Mid Green: #2F5A40 | Sage: #5B7355 | Soft Green: #E4EBDD
        Gold: #C9953A | Gold Soft: #F1E2BE | Text: #1F2A24 | Muted: #6B7568
@@ -355,12 +355,13 @@
     /* ==========================================================================
        1. I18N TRANSLATIONS (ENGLISH & SINHALA)
        ========================================================================== */
-    const TEACHER_PHOTO_SRC = (window.SITE_CONFIG && window.SITE_CONFIG.portalPhoto) || "/assets/aistudio/WhatsApp_Image_2026-12-06_at_11.15.26_AM_620c924f.jpeg";
+    const SAMPLE_SITE_CFG = window.sampleSiteConfig || window.SITE_CONFIG || {};
+    const TEACHER_PHOTO_SRC = SAMPLE_SITE_CFG.portalPhoto || "/assets/teacher-placeholder.svg";
 
     const TRANSLATIONS = {
       en: {
-        appName: "Salidu Madukrishan",
-        tagline: "G.C.E. A/L Sinhala Online MCQ & PDF Exam Portal",
+        appName: SAMPLE_SITE_CFG.teacherNameEn || "Teacher Name",
+        tagline: "Online MCQ & PDF Exam Portal",
         // Landing Page Translations
         navFeatures: "Features",
         navHowItWorks: "How It Works",
@@ -369,7 +370,7 @@
         studentLoginBtn: "Student Login",
         registerBtn: "Register",
         backToHome: "Back to Home",
-        heroBadge: "Salidu Madukrishan • G.C.E. A/L Sinhala Online Exam Portal",
+        heroBadge: (SAMPLE_SITE_CFG.teacherNameEn || "Teacher Name") + " • Online Exam Portal",
         heroTitle: "Master Your Exams with Smart Online MCQ & PDF Practice.",
         heroSubtitle: "Study structured lessons, attempt timed MCQ and PDF exams, receive instant results, and track your batch progress.",
         ctaStudentPortal: "Enter Student Portal",
@@ -381,7 +382,7 @@
         statsAutoGrading: "Automated Grading",
         featuresBadge: "Platform Capabilities",
         featuresTitle: "Everything You Need to Practise and Excel",
-        featuresSubtitle: "A focused G.C.E. A/L Sinhala learning and examination portal for students and educators.",
+        featuresSubtitle: "A focused online learning and examination portal for students and educators.",
         feat1Title: "Timed Online Exam Runner",
         feat1Desc: "Distraction-free exam hall with live countdown timer, question navigator palette, review flagging, and automatic timeout submission.",
         feat2Title: "Paper Builder & Question Bank",
@@ -411,7 +412,7 @@
         studentCheck4: "Track personal score history & progress",
         launchStudentDemo: "Student Login",
         howBadge: "Simple 3-Step Workflow",
-        howTitle: "How the Sinhala Exam Portal Works",
+        howTitle: "How the Online Exam Portal Works",
         step1Title: "1. Enroll & Assign Batch",
         step1Desc: "Students register or get enrolled by administrators into their respective exam year or class batch.",
         step2Title: "2. Attempt Timed Exam",
@@ -478,8 +479,8 @@
         saveSettings: "Save Settings"
       },
       si: {
-        appName: "සලිදු මදුක්‍රිශාන්",
-        tagline: "උසස් පෙළ සිංහල — මාර්ගගත විභාග සහ ප්‍රතිඵල කළමනාකරණ පද්ධතිය",
+        appName: SAMPLE_SITE_CFG.teacherName || "ගුරුවරයාගේ නම",
+        tagline: (SAMPLE_SITE_CFG.subject || "විෂය නාමය") + " — මාර්ගගත විභාග සහ ප්‍රතිඵල කළමනාකරණ පද්ධතිය",
         // Landing Page Translations (Sinhala)
         navFeatures: "විශේෂාංග",
         navHowItWorks: "ක්‍රියාත්මක වන ආකාරය",
@@ -604,7 +605,7 @@
     const STORAGE_KEY = 'classpro_v1_state';
     const AVAILABLE_BATCHES = []; // filled dynamically from the exam_years table (no fixed list)
 
-    const DEFAULT_DATA = { settings: { instituteName: (window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || "සලිදු මදුක්‍රිශාන්", academicYear: "2027–2028 A/L", defaultPassMark: 50, contactEmail: "Add teacher contact email in Settings" }, users: [], papers: [], results: [] };
+    const DEFAULT_DATA = { settings: { instituteName: SAMPLE_SITE_CFG.brandShort || "ගුරුවරයාගේ නම", academicYear: SAMPLE_SITE_CFG.academicYear || "2027–2028 A/L", defaultPassMark: 50, contactEmail: "Add teacher contact email in Settings" }, users: [], papers: [], results: [] };
 
     /* ==========================================================================
        3. GLOBAL APPLICATION STATE
@@ -872,7 +873,7 @@
       if (typeof window.getManagedInstitutes === 'function') {
         window.getManagedInstitutes().forEach(addInst);
       } else {
-        ((window.SITE_CONFIG && Array.isArray(window.SITE_CONFIG.institutes)) ? [...window.SITE_CONFIG.institutes, 'Online'] : ['ගුරුමණ්ඩල', 'Znergy', 'Online']).forEach(addInst);
+        ((SAMPLE_SITE_CFG && Array.isArray(SAMPLE_SITE_CFG.institutes)) ? [...SAMPLE_SITE_CFG.institutes, 'Online'] : ['ආයතනය 01', 'ආයතනය 02', 'Online']).forEach(addInst);
       }
       (selectedTargets || []).forEach(tok => {
         const p = parseExamTargetToken(tok);
@@ -1043,7 +1044,7 @@
        4. SHARED UI COMPONENTS (Brand Emblem, Toasts, Confirm Dialog & Modals)
        ========================================================================== */
     function renderDefaultBrandSvg(size = 40) {
-      const mono = (window.SITE_CONFIG && window.SITE_CONFIG.monogramLeft) || 'ස';
+      const mono = SAMPLE_SITE_CFG.monogramLeft || 'ව';
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
           <rect width="48" height="48" rx="12" fill="#1F3D2B" />
@@ -1059,7 +1060,7 @@
       if (logoSrc) {
         return `
           <span class="inline-flex shrink-0 items-center justify-center">
-            <img src="${escHtml(logoSrc)}" alt="සලිදු මදුක්‍රිශාන් Logo" width="${size}" height="${size}" style="width:${size}px;height:${size}px;" class="rounded-xl object-contain bg-white border border-[#1F3D2B]/12" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
+            <img src="${escHtml(logoSrc)}" alt="${escHtml(SAMPLE_SITE_CFG.teacherName || 'ගුරුවරයාගේ නම')} Logo" width="${size}" height="${size}" style="width:${size}px;height:${size}px;" class="rounded-xl object-contain bg-white border border-[#1F3D2B]/12" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" />
             <span class="hidden shrink-0">${renderDefaultBrandSvg(size)}</span>
           </span>
         `;
@@ -1266,20 +1267,20 @@
       showHeroPhoto: true,
       showAboutPhoto: true,
 
-      heroEyebrow: 'උසස් පෙළ සිංහල · Online Classes & Exam Portal',
+      heroEyebrow: (SAMPLE_SITE_CFG.subject || 'විෂය නාමය') + ' · Online Classes & Exam Portal',
       heroTitlePrefix: 'Master Your Exam.',
       heroTitleHighlight: 'Build Your Future.',
       heroSubtitle: 'Combine structured conceptual lessons with timed online MCQ and PDF examinations built for consistent academic excellence.',
-      heroTeacherSubtext: 'උසස් පෙළ සිංහල ආචාර්ය',
+      heroTeacherSubtext: (SAMPLE_SITE_CFG.subject || 'විෂය නාමය') + ' ආචාර්ය',
       heroTeacherBadge: 'Online Classes & Exams',
       showHeroStats: true,
       showHeroSideCards: true,
 
       showAboutSection: true,
-      teacherName: 'සලිදු මදුක්‍රිශාන්',
-      teacherSubtitle: 'උසස් පෙළ සිංහල · 2027 & 2028 G.C.E. A/L',
-      teacherBio: 'උසස් පෙළ සිංහල විෂය සඳහා පරපුරක් එතෙර කළ විශ්වාසය සමඟින් ව්‍යාකරණ, කාව්‍ය, නවකතා, නාට්‍ය සහ රචනා විචාර ක්‍රමවත්ව හා පැහැදිලිව උගන්වනු ලැබේ.',
-      teacherPhone: '+94 71 954 8350',
+      teacherName: SAMPLE_SITE_CFG.teacherName || 'ගුරුවරයාගේ නම',
+      teacherSubtitle: (SAMPLE_SITE_CFG.subject || 'විෂය නාමය') + ' · 2027 & 2028 A/L',
+      teacherBio: SAMPLE_SITE_CFG.aboutBio || 'විෂය නිර්දේශය සරල, ක්‍රමවත් සහ පැහැදිලි ලෙස උගන්වමින් සෑම සිසුවෙකුටම විභාගයේ ඉහළම ප්‍රතිඵලයක් කරා ළඟා වීමට මඟ පෙන්වයි.',
+      teacherPhone: SAMPLE_SITE_CFG.phone || '07X XXX XXXX',
       showTeacherPhone: true,
       teacherCards: [
         {
@@ -1414,7 +1415,7 @@
       socialYoutubeVisible: false,
       socialYoutubeUrl: '',
       socialWhatsappVisible: true,
-      socialWhatsappUrl: 'https://wa.me/94719548350'
+      socialWhatsappUrl: SAMPLE_SITE_CFG.whatsappUrl || '#'
     };
 
     function cloneDefaultLanding() {
@@ -1592,7 +1593,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F3D2B]/12 pb-4">
               <div>
                 <div class="text-[11px] font-bold uppercase tracking-wider text-[#2F5A40]">PDF Examination Workspace</div>
-                <h4 class="text-base font-extrabold text-[#1F2A24] mt-0.5">Part II Structured Essay &amp; සිංහල විචාර ප්‍රශ්න පත්‍රය</h4>
+                <h4 class="text-base font-extrabold text-[#1F2A24] mt-0.5">Part II Structured Essay &amp; රචනා ප්‍රශ්න පත්‍රය</h4>
               </div>
               <span class="px-3 py-1 rounded-lg bg-[#F3EEDC] text-[#2F5A40] font-mono text-xs font-bold tabular-nums">TIME LEFT 01:45:00</span>
             </div>
@@ -1603,10 +1604,10 @@
                   <span class="text-[#6B7568]">Question 01 · 20 Marks</span>
                 </div>
                 <div class="bg-white border border-[#1F3D2B]/12 rounded-lg p-3.5 text-xs text-[#6B7568] space-y-2">
-                  <div class="font-bold text-[#1F2A24]">සම්භාව්‍ය ගද්‍ය හා පද්‍ය විචාරය (කොටස II)</div>
-                  <div class="flex justify-between border-b border-[#1F3D2B]/12 pb-1"><span>01. සම්භාව්‍ය ගද්‍ය විචාරය</span><span class="font-mono">20 Marks</span></div>
-                  <div class="flex justify-between border-b border-[#1F3D2B]/12 pb-1"><span>02. නූතන පද්‍ය රසවින්දනය</span><span class="font-mono">20 Marks</span></div>
-                  <div class="flex justify-between"><span>03. නිර්මාණාත්මක රචනය</span><span class="font-mono">25 Marks</span></div>
+                  <div class="font-bold text-[#1F2A24]">ව්‍යුහගත රචනා හා විශ්ලේෂණ ප්‍රශ්න පත්‍රය (කොටස II)</div>
+                  <div class="flex justify-between border-b border-[#1F3D2B]/12 pb-1"><span>01. ඒකකය 01 — ප්‍රධාන සිද්ධාන්ත</span><span class="font-mono">20 Marks</span></div>
+                  <div class="flex justify-between border-b border-[#1F3D2B]/12 pb-1"><span>02. ඒකකය 02 — විශ්ලේෂණ ප්‍රශ්න</span><span class="font-mono">20 Marks</span></div>
+                  <div class="flex justify-between"><span>03. ඒකකය 03 — ව්‍යුහගත රචනය</span><span class="font-mono">25 Marks</span></div>
                 </div>
               </div>
               <div class="sm:col-span-5 rounded-xl bg-[#FFFFFF] border border-[#1F3D2B]/12 p-4 flex flex-col justify-between space-y-3">
@@ -1641,13 +1642,13 @@
                 <span class="col-span-2 text-right">Status</span>
               </div>
               <div class="grid grid-cols-12 gap-2 px-3 py-3 border border-[#1F3D2B]/12 rounded-lg items-center">
-                <span class="col-span-5 font-bold text-[#1F2A24]">ඒකකය 04: ව්‍යාකරණ සහ රචනා ශිල්පය</span>
+                <span class="col-span-5 font-bold text-[#1F2A24]">ඒකකය 04: ප්‍රධාන සිද්ධාන්ත ඇගයීම</span>
                 <span class="col-span-3 text-[#6B7568]">Timed MCQ</span>
                 <span class="col-span-2 font-mono font-bold text-[#1F2A24] tabular-nums">84%</span>
                 <span class="col-span-2 text-right font-bold text-[#2F5A40]">Graded</span>
               </div>
               <div class="grid grid-cols-12 gap-2 px-3 py-3 border border-[#1F3D2B]/12 rounded-lg items-center">
-                <span class="col-span-5 font-bold text-[#1F2A24]">ආදර්ශ ප්‍රශ්න පත්‍රය 02 — නූතන කාව්‍ය විචාරය</span>
+                <span class="col-span-5 font-bold text-[#1F2A24]">ආදර්ශ ප්‍රශ්න පත්‍රය 02 — විෂය ඒකක ඇගයීම</span>
                 <span class="col-span-3 text-[#6B7568]">PDF Paper</span>
                 <span class="col-span-2 font-mono font-bold text-[#1F2A24] tabular-nums">78%</span>
                 <span class="col-span-2 text-right font-bold text-[#1F2A24]">Reviewed</span>
@@ -1772,10 +1773,11 @@
       const hasHeroPhoto = cfg.showHeroPhoto !== false;
       const hasHeroMedia = hasHeroPhoto || cfg.showHeroSideCards;
       const hasAboutMedia = (cfg.showAboutPhoto !== false) || (cfg.showTeacherPhone && !!cfg.teacherPhone);
-      const instituteName = (state.data && state.data.settings && state.data.settings.instituteName) || ((window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්');
+      const instituteName = (state.data && state.data.settings && state.data.settings.instituteName) || (SAMPLE_SITE_CFG.brandShort || 'ගුරුවරයාගේ නම');
       const contactEmail = (state.data && state.data.settings && state.data.settings.contactEmail) || '';
       const phoneDisplay = cfg.teacherPhone || '';
-      const telHref = 'tel:' + String(phoneDisplay).replace(/[^+\d]/g, '');
+      const phoneDigits = String(phoneDisplay).replace(/[^+\d]/g, '');
+      const telHref = phoneDigits && /\d{7,}/.test(phoneDigits) ? ('tel:' + phoneDigits) : '#';
 
       const visibleTeacherCards = (cfg.teacherCards || []).filter(c => c && c.visible !== false);
       const visibleCourses = (cfg.courses || []).filter(c => c && c.visible !== false);
@@ -1786,7 +1788,7 @@
       const fbHref = sanitizeExternalUrl(cfg.socialFacebookUrl);
       const ytHref = sanitizeExternalUrl(cfg.socialYoutubeUrl);
       const waRaw = String(cfg.socialWhatsappUrl || '').trim();
-      const waHref = waRaw ? (sanitizeExternalUrl(waRaw) || ('https://wa.me/' + waRaw.replace(/[^\d]/g, ''))) : telHref;
+      const waHref = waRaw === '#' ? '#' : (waRaw ? (sanitizeExternalUrl(waRaw) || ('https://wa.me/' + waRaw.replace(/[^\d]/g, ''))) : telHref);
 
       const navLinks = [
         cfg.showAboutSection ? { id: 'about-teacher', label: isSi ? 'ගුරුවරයා ගැන' : 'About' } : null,
@@ -1908,15 +1910,15 @@
                     ${hasHeroPhoto ? `
                       <div class="${cfg.showHeroSideCards ? 'sm:col-span-7' : 'max-w-md mx-auto w-full'}">
                         <div class="teacher-portrait-frame">
-                          <img src="${escHtml(teacherPhotoSrc)}" alt="${escHtml(cfg.teacherName || 'සලිදු මදුක්‍රිශාන්')} Portrait" class="h-[360px] sm:h-[400px]" onerror="if(this.src.indexOf('${TEACHER_PHOTO_SRC}')===-1){this.src='${TEACHER_PHOTO_SRC}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}" />
+                          <img src="${escHtml(teacherPhotoSrc)}" alt="${escHtml(cfg.teacherName || 'ගුරුවරයාගේ නම')} Portrait" class="h-[360px] sm:h-[400px]" onerror="if(this.src.indexOf('${TEACHER_PHOTO_SRC}')===-1){this.src='${TEACHER_PHOTO_SRC}';}else{this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}" />
                           <div class="hidden h-[360px] sm:h-[400px] rounded-[14px] bg-[#FBF7EC] flex flex-col items-center justify-center text-center p-6">
-                            <div class="w-16 h-16 rounded-2xl bg-[#1F3D2B] text-[#FBF7EC] font-extrabold text-xl flex items-center justify-center mb-3">ස</div>
-                            <div class="font-extrabold text-[#1F2A24]">${escHtml(cfg.teacherName || 'සලිදු මදුක්‍රිශාන්')}</div>
-                            <div class="text-xs text-[#6B7568] mt-1">උසස් පෙළ සිංහල</div>
+                            <div class="w-16 h-16 rounded-2xl bg-[#1F3D2B] text-[#FBF7EC] font-extrabold text-xl flex items-center justify-center mb-3">${escHtml(SAMPLE_SITE_CFG.monogramLeft || 'ව')}</div>
+                            <div class="font-extrabold text-[#1F2A24]">${escHtml(cfg.teacherName || 'ගුරුවරයාගේ නම')}</div>
+                            <div class="text-xs text-[#6B7568] mt-1">${escHtml(SAMPLE_SITE_CFG.subject || 'විෂය නාමය')}</div>
                           </div>
                           <div class="mt-3 px-2 pb-1 flex items-center justify-between gap-2">
                             <div>
-                              <div class="text-sm font-extrabold text-[#1F2A24]">${escHtml(cfg.teacherName || 'සලිදු මදුක්‍රිශාන්')}</div>
+                              <div class="text-sm font-extrabold text-[#1F2A24]">${escHtml(cfg.teacherName || 'ගුරුවරයාගේ නම')}</div>
                               ${cfg.heroTeacherSubtext ? `<div class="text-xs text-[#6B7568]">${escHtml(cfg.heroTeacherSubtext)}</div>` : ''}
                             </div>
                             ${cfg.heroTeacherBadge ? `<span class="px-2.5 py-1 rounded-lg bg-[#F3EEDC] text-[#2F5A40] text-[11px] font-bold">${escHtml(cfg.heroTeacherBadge)}</span>` : ''}
@@ -1973,7 +1975,7 @@
                   <div class="lg:col-span-4 space-y-4">
                     ${cfg.showAboutPhoto !== false ? `
                       <div class="teacher-portrait-frame max-w-sm mx-auto lg:mx-0">
-                        <img src="${escHtml(teacherPhotoSrc)}" alt="${escHtml(cfg.teacherName || 'සලිදු මදුක්‍රිශාන්')} Portrait" class="h-[340px]" loading="lazy" onerror="if(this.src.indexOf('${TEACHER_PHOTO_SRC}')===-1){this.src='${TEACHER_PHOTO_SRC}';}" />
+                        <img src="${escHtml(teacherPhotoSrc)}" alt="${escHtml(cfg.teacherName || 'ගුරුවරයාගේ නම')} Portrait" class="h-[340px]" loading="lazy" onerror="if(this.src.indexOf('${TEACHER_PHOTO_SRC}')===-1){this.src='${TEACHER_PHOTO_SRC}';}" />
                       </div>
                     ` : ''}
                     ${cfg.showTeacherPhone && phoneDisplay ? `
@@ -2404,9 +2406,10 @@
        ========================================================================== */
     function renderAuthScreen() {
       const isReg = false; // Student accounts are created only by the Admin.
-      const brandTitle = (state.data && state.data.settings && state.data.settings.instituteName) || ((window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්');
+      const brandTitle = (state.data && state.data.settings && state.data.settings.instituteName) || (SAMPLE_SITE_CFG.brandShort || 'ගුරුවරයාගේ නම');
       const authPhone = (typeof getLandingConfig === 'function' && getLandingConfig().teacherPhone) || '';
-      const authTelHref = authPhone ? ('tel:' + String(authPhone).replace(/[^+\d]/g, '')) : '';
+      const authPhoneDigits = String(authPhone).replace(/[^+\d]/g, '');
+      const authTelHref = authPhoneDigits && /\d{7,}/.test(authPhoneDigits) ? ('tel:' + authPhoneDigits) : '#';
       return `
         <div class="min-h-dvh grid lg:grid-cols-12 bg-[#FBF7EC]">
           <!-- Left Academic Brand Panel (Deep Forest Green #1F3D2B) -->
@@ -2416,7 +2419,7 @@
                 ${getBrandEmblem(46)}
                 <div>
                   <h1 class="text-2xl font-extrabold tracking-tight text-[#FBF7EC]">${escHtml(brandTitle)}</h1>
-                  <p class="text-xs text-[#F1E2BE] font-medium">උසස් පෙළ සිංහල · Online Examination Portal</p>
+                  <p class="text-xs text-[#F1E2BE] font-medium">${escHtml(SAMPLE_SITE_CFG.subject || 'විෂය නාමය')} · Online Examination Portal</p>
                 </div>
               </button>
             </div>
@@ -2517,7 +2520,7 @@
                   `}
 
                   <div class="mt-5 text-center text-xs text-[#6B7568] leading-relaxed break-words">
-                    Student accounts are created by the Admin. ${authPhone ? `Contact <a href="${escHtml(authTelHref)}" class="font-bold text-[#2F5A40] hover:underline whitespace-nowrap">${escHtml(authPhone)}</a> if you need an account.` : 'Contact සලිදු මදුක්‍රිශාන් class administration if you need an account.'}
+                    Student accounts are created by the Admin. ${authPhone ? (authTelHref !== '#' ? `Contact <a href="${escHtml(authTelHref)}" class="font-bold text-[#2F5A40] hover:underline whitespace-nowrap">${escHtml(authPhone)}</a> if you need an account.` : `Contact <span class="font-bold text-[#2F5A40] whitespace-nowrap">${escHtml(authPhone)}</span> if you need an account.`) : 'Contact class administration if you need an account.'}
                   </div>
 
                 </div>
@@ -2599,7 +2602,7 @@
       saveData();
       state.currentUser = newStudent;
       state.activeRoute = 'dashboard';
-      showToast("Registration successful! Welcome to the සලිදු මදුක්‍රිශාන් Exam Portal.");
+      showToast("Registration successful! Welcome to the Online Exam Portal.");
       render();
     }
 
@@ -2708,7 +2711,7 @@
                 <div class="flex items-center gap-3 min-w-0">
                   ${getBrandEmblem(38)}
                   <div class="min-w-0">
-                    <div class="font-extrabold text-white tracking-tight text-base truncate">${escHtml((state.data && state.data.settings && state.data.settings.instituteName) || ((window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්'))}</div>
+                    <div class="font-extrabold text-white tracking-tight text-base truncate">${escHtml((state.data && state.data.settings && state.data.settings.instituteName) || (SAMPLE_SITE_CFG.brandShort || 'ගුරුවරයාගේ නම'))}</div>
                     <div class="text-[11px] text-[#F1E2BE] font-semibold uppercase tracking-wider">
                       ${isAdmin ? 'Admin Console' : 'Student Portal'}
                     </div>
@@ -3223,10 +3226,10 @@
         showToast('No students match the current filter to export.', 'error');
         return;
       }
-      const siteCfg = window.SITE_CONFIG || {};
-      const subject = siteCfg.subject || 'උසස් පෙළ සිංහල';
-      const teacher = siteCfg.teacherName || 'සලිදු මදුක්‍රිශාන්';
-      const phone = siteCfg.phoneIntl || '+94 71 954 8350';
+      const siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+      const subject = siteCfg.subject || 'විෂය නාමය';
+      const teacher = siteCfg.teacherName || 'ගුරුවරයාගේ නම';
+      const phone = siteCfg.phoneIntl || '+94 7X XXX XXXX';
       const portalTitle = (state.data && state.data.settings && state.data.settings.instituteName) || (subject + ' · ' + teacher);
       const todayLabel = new Date().toLocaleDateString('en-CA');
       const fontSi = "'Noto Sans Sinhala','Plus Jakarta Sans',sans-serif";
@@ -5714,7 +5717,7 @@
                 </div>
                 <div>
                   <label class="block text-xs font-bold uppercase text-[#6B7568] mb-1.5">Exam Controller / Contact Email</label>
-                  <input type="text" id="set-email" value="${escHtml(s.contactEmail || '')}" placeholder="e.g. contact@salidusinhala.lk" class="w-full px-4 py-2.5 rounded-xl border border-[#1F3D2B]/12 text-sm outline-none focus:border-[#C9953A]" />
+                  <input type="text" id="set-email" value="${escHtml(s.contactEmail || '')}" placeholder="e.g. contact@example.com" class="w-full px-4 py-2.5 rounded-xl border border-[#1F3D2B]/12 text-sm outline-none focus:border-[#C9953A]" />
                   <p class="text-[11px] text-[#6B7568] mt-1">Placeholder text is automatically hidden on the public website until you enter a real email.</p>
                 </div>
               </div>
@@ -6193,7 +6196,7 @@
                       <input type="checkbox" id="lp-showClassLocation" ${cfg.showClassLocation ? 'checked' : ''} class="w-4 h-4 accent-[#2F5A40] rounded cursor-pointer" />
                       <span>Show Physical Class Location in Footer</span>
                     </label>
-                    <input type="text" id="lp-classLocation" value="${escHtml(cfg.classLocation || '')}" placeholder="e.g. ගුරුමණ්ඩල · Znergy · Online Islandwide" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1F3D2B]/12 text-sm outline-none focus:border-[#C9953A]" />
+                    <input type="text" id="lp-classLocation" value="${escHtml(cfg.classLocation || '')}" placeholder="e.g. ආයතනය 01 · ආයතනය 02 · Online Islandwide" class="w-full px-3.5 py-2.5 rounded-xl border border-[#1F3D2B]/12 text-sm outline-none focus:border-[#C9953A]" />
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -6218,7 +6221,7 @@
                         <input type="checkbox" id="lp-socialWhatsappVisible" ${cfg.socialWhatsappVisible !== false ? 'checked' : ''} class="w-4 h-4 accent-[#2F5A40] rounded cursor-pointer" />
                         <span>Show WhatsApp Link</span>
                       </label>
-                      <input type="text" id="lp-socialWhatsappUrl" value="${escHtml(cfg.socialWhatsappUrl || '')}" placeholder="https://wa.me/94719548350 (or blank = phone)" class="w-full px-3 py-2 rounded-xl border border-[#1F3D2B]/12 text-xs outline-none focus:border-[#C9953A]" />
+                      <input type="text" id="lp-socialWhatsappUrl" value="${escHtml(cfg.socialWhatsappUrl || '')}" placeholder="# or https://wa.me/947XXXXXXXX" class="w-full px-3 py-2 rounded-xl border border-[#1F3D2B]/12 text-xs outline-none focus:border-[#C9953A]" />
                     </div>
                   </div>
                 </div>
@@ -8069,12 +8072,13 @@
 (function () {
   'use strict';
 
-  var SB_CFG = (window.SITE_CONFIG && window.SITE_CONFIG.supabase) || window.SUPABASE_CONFIG || {};
+  var SITE_CFG = window.sampleSiteConfig || window.SITE_CONFIG || {};
+  var SB_CFG = SITE_CFG.supabase || window.SUPABASE_CONFIG || {};
   var SB_URL = SB_CFG.url || '';
   var SB_KEY = SB_CFG.publishableKey || '';
   var DEFAULT_SETTINGS = {
-    instituteName: (window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්',
-    academicYear: '2027\u20132028 A/L',
+    instituteName: SITE_CFG.brandShort || 'ගුරුවරයාගේ නම',
+    academicYear: SITE_CFG.academicYear || '2027\u20132028 A/L',
     defaultPassMark: 50,
     contactEmail: 'Add teacher contact email in Settings'
   };
@@ -9566,7 +9570,7 @@
             '<div><label class="' + labelCls + '">Institute / Class</label>' +
               '<select id="stu-institute" onchange="handleStudentInstituteSelect(this)" class="' + inputCls + ' bg-white">' + instOpts + '</select>' +
               '<div id="stu-institute-new-wrap" class="hidden mt-2 flex gap-1.5">' +
-                '<input type="text" id="stu-institute-new-input" placeholder="New institute name (e.g. ගුරුමණ්ඩල)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#C9953A]" />' +
+                '<input type="text" id="stu-institute-new-input" placeholder="New institute name (e.g. ආයතනය 01)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs outline-none focus:border-[#C9953A]" />' +
                 '<button type="button" onclick="confirmInlineNewInstitute()" class="px-3 py-2 rounded-xl bg-[#2F5A40] text-white text-xs font-bold">Add</button>' +
               '</div>' +
             '</div>' +
@@ -10496,7 +10500,8 @@
     var bdayPin = birthday ? birthday.replace(/-/g, '') : '';
     var isBdayPin = !!(pin && bdayPin && pin === bdayPin);
 
-    var brandName = (typeof state !== 'undefined' && state.data && state.data.settings && state.data.settings.instituteName) || ((window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්');
+    var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+    var brandName = (typeof state !== 'undefined' && state.data && state.data.settings && state.data.settings.instituteName) || (siteCfg.brandShort || 'ගුරුවරයාගේ නම');
     var lines;
     if (pin) {
       lines = [
@@ -10550,7 +10555,8 @@
       ? ('#' + o.rank + (o.totalParticipants ? ' / ' + o.totalParticipants : ''))
       : '—';
 
-    var brandName = (typeof state !== 'undefined' && state.data && state.data.settings && state.data.settings.instituteName) || ((window.SITE_CONFIG && window.SITE_CONFIG.brandShort) || 'සලිදු මදුක්‍රිශාන්');
+    var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+    var brandName = (typeof state !== 'undefined' && state.data && state.data.settings && state.data.settings.instituteName) || (siteCfg.brandShort || 'ගුරුවරයාගේ නම');
     var lines = [
       'ආයුබෝවන් ' + name + '! 📊',
       brandName + ' — විභාග ප්‍රතිඵලය',
@@ -10611,7 +10617,8 @@
   };
 
   /* ---------------- MANAGED INSTITUTES / CLASSES ---------------- */
-  var DEFAULT_INSTITUTES = (window.SITE_CONFIG && Array.isArray(window.SITE_CONFIG.institutes)) ? [...window.SITE_CONFIG.institutes, 'Online'] : ['ගුරුමණ්ඩල', 'Znergy', 'Online'];
+  var SITE_INST_CFG = window.sampleSiteConfig || window.SITE_CONFIG || {};
+  var DEFAULT_INSTITUTES = Array.isArray(SITE_INST_CFG.institutes) ? [...SITE_INST_CFG.institutes, 'Online'] : ['ආයතනය 01', 'ආයතනය 02', 'Online'];
   var editingInstituteName = null;
 
   function activeDataStore() {
@@ -10727,7 +10734,7 @@
     host.innerHTML =
       '<div class="space-y-4">' +
         '<form onsubmit="window.__addInstituteFromModal(event)" class="flex gap-2">' +
-          '<input type="text" id="new-institute-input" required placeholder="Enter Institute / Class name (e.g. ගුරුමණ්ඩල, Znergy, Online)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#C9953A]" />' +
+          '<input type="text" id="new-institute-input" required placeholder="Enter Institute / Class name (e.g. ආයතනය 01, ආයතනය 02, Online)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-[#C9953A]" />' +
           '<button type="submit" class="px-4 py-2.5 rounded-xl bg-[#1F3D2B] hover:bg-[#2F5A40] text-[#FBF7EC] text-sm font-bold shadow-xs shrink-0">+ Add</button>' +
         '</form>' +
         '<div class="space-y-2 max-h-72 overflow-y-auto pr-1">' + rowsHtml + '</div>' +
@@ -11283,8 +11290,8 @@
     var yyNext2 = String(yr + 2).slice(-2);
     triggerCsvDownload('student-import-sample.csv', [
       ['full_name', 'birthday', 'exam_year', 'institute', 'district', 'student_id', 'password', 'status'],
-      ['Kasun Perera', '2007-05-14', yr + ' A/L', 'ගුරුමණ්ඩල', 'Colombo', '', '', 'Active'],
-      ['Nethmi Silva', '2007-11-23', (yr + 2) + ' A/L', 'Znergy', 'Gampaha', 'SM' + yyNext2 + '010', '', 'Active'],
+      ['Kasun Perera', '2007-05-14', yr + ' A/L', 'ආයතනය 01', 'Colombo', '', '', 'Active'],
+      ['Nethmi Silva', '2007-11-23', (yr + 2) + ' A/L', 'ආයතනය 02', 'Gampaha', 'SM' + yyNext2 + '010', '', 'Active'],
       ['Kavindu Jayasinghe', '2008-03-08', (yr + 1) + ' A/L', 'Online', 'Kalutara', '', '', 'Active']
     ]);
     showToast('Sample CSV downloaded.', 'success');

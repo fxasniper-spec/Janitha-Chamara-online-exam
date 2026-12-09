@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN - PDF MCQ EXAM  |  ADMIN SIDE (Optimized for Supabase Free Plan)
+   ONLINE EXAM PORTAL - PDF MCQ EXAM  |  ADMIN SIDE (Optimized for Supabase Free Plan)
    Preserves all features from pdf-exam-admin.js while adding:
    - Optional External CDN PDF URL (bypasses 5 GB/mo Supabase Storage egress)
    - Targeted answer-key quick-fill DOM updates (no full page re-renders)

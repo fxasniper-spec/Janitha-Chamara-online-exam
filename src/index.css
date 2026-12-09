@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+  --color-crimson: #C81E3A;
+  --color-crimson-dark: #9E142D;
+  --color-maroon: #7F1228;
+  --color-navy: #102038;
+  --color-navy-soft: #1B2E4B;
+  --color-blush: #FCECEF;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+    color: #102038;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.sinhala-crisp {
+  font-family: "Noto Sans Sinhala", "Plus Jakarta Sans", sans-serif;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

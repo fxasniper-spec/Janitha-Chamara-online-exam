@@ -1,5 +1,5 @@
 /* =====================================================================
-   SALIDU MADUKRISHAN — COMPLETE RANKING SYSTEM
+   ONLINE EXAM PORTAL — COMPLETE RANKING SYSTEM
    Supports:
    1. Single-exam rankings for BOTH MCQ (papers/results) & PDF (pdf_exams/pdf_attempts)
    2. Combined Ranking Groups across multiple sittings & mixed exam types
@@ -408,8 +408,8 @@
       'Shashikala Rajapaksa'
     ];
     var institutes = [
-      { name: 'ගුරුමණ්ඩල', district: 'Colombo' },
-      { name: 'Znergy', district: 'Kandy' },
+      { name: 'ආයතනය 01', district: 'Colombo' },
+      { name: 'ආයතනය 02', district: 'Kandy' },
       { name: 'මාර්ගගත පන්ති', district: 'Gampaha' }
     ];
     // Intentional tie at 95 (ranks: 1, 2, 2, 4)
@@ -1585,10 +1585,10 @@
 
   function renderResultSheetHtml(snap, visibleRows) {
     var cfg = window.RANKING_TEMPLATE_CONFIG || {};
-    var siteCfg = window.SITE_CONFIG || {};
-    var subject = cfg.subjectHeading || siteCfg.subject || 'උසස් පෙළ සිංහල';
-    var teacher = cfg.teacherName || siteCfg.teacherName || 'සලිදු මදුක්‍රිශාන්';
-    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 71 954 8350';
+    var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+    var subject = cfg.subjectHeading || siteCfg.subject || 'විෂය නාමය';
+    var teacher = cfg.teacherName || siteCfg.teacherName || 'ගුරුවරයාගේ නම';
+    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 7X XXX XXXX';
     var filterLabel = buildFilterLabel();
     var todayLabel = fmtDateShort(new Date());
     var instMeta = computeScreenInstituteMeta(visibleRows);
@@ -1763,10 +1763,10 @@
   function buildPrintSheetHtml(snap, visibleRows) {
     var rows = visibleRows || [];
     var cfg = window.RANKING_TEMPLATE_CONFIG || {};
-    var siteCfg = window.SITE_CONFIG || {};
-    var subject = cfg.subjectHeading || siteCfg.subject || 'උසස් පෙළ සිංහල';
-    var teacher = cfg.teacherName || siteCfg.teacherName || 'සලිදු මදුක්‍රිශාන්';
-    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 71 954 8350';
+    var siteCfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+    var subject = cfg.subjectHeading || siteCfg.subject || 'විෂය නාමය';
+    var teacher = cfg.teacherName || siteCfg.teacherName || 'ගුරුවරයාගේ නම';
+    var phone = cfg.whatsappNumber || siteCfg.phoneIntl || '+94 7X XXX XXXX';
     var filterLabel = buildFilterLabel();
     var todayLabel = fmtDateShort(new Date());
     var instMeta = computeScreenInstituteMeta(rows);

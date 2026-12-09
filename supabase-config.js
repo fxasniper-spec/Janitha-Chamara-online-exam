@@ -5,7 +5,8 @@
 (function () {
   'use strict';
 
-  var siteSupabase = (window.SITE_CONFIG && window.SITE_CONFIG.supabase) || {};
+  var cfg = window.sampleSiteConfig || window.SITE_CONFIG || {};
+  var siteSupabase = cfg.supabase || {};
   window.SUPABASE_CONFIG = {
     url: siteSupabase.url || '',
     publishableKey: siteSupabase.publishableKey || ''

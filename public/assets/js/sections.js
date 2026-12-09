@@ -1,22 +1,22 @@
 /**
- * සලිදු මදුක්‍රිශාන් — මුල් පිටු කොටස් සැකසුම් සහ අන්තර්ක්‍රියා
+ * Sample Online Class & Exam Portal Template — Landing Sections Controller
  */
 (function () {
   'use strict';
 
-  var shared = window.SITE_CONFIG || {};
+  var shared = window.sampleSiteConfig || window.SITE_CONFIG || {};
   var LANDING_CONFIG = {
-    whatsappNumber: shared.whatsappNumber || '94719548350',
-    whatsappMessage: 'ආයුබෝවන්, උසස් පෙළ සිංහල සිද්ධාන්ත පන්ති පිළිබඳ විමසීමට කැමැත්තෙමි.',
+    whatsappNumber: shared.whatsappNumber || '',
+    whatsappMessage: shared.whatsappMessage || 'ආයුබෝවන්, මාර්ගගත පන්ති සහ විභාග පද්ධතිය පිළිබඳ විමසීමට කැමැත්තෙමි.',
     contact: {
-      phone: shared.phone || '071 9548 350',
+      phone: shared.phone || '07X XXX XXXX',
       email: shared.email || '',
-      location: shared.location || 'ගුරුමණ්ඩල · Znergy · දිවයින පුරා මාර්ගගත පන්ති'
+      location: shared.location || 'ආයතනය 01 · ආයතනය 02 · දිවයින පුරා මාර්ගගත පන්ති'
     },
     social: {
       facebook: shared.facebookUrl || '',
       youtube: shared.youtubeUrl || '',
-      whatsapp: '' // Auto-filled from whatsappNumber if empty
+      whatsapp: shared.whatsappUrl || '#'
     },
     links: {
       signIn: './portal/index.html',
@@ -36,18 +36,20 @@
 
   window.LANDING_CONFIG = LANDING_CONFIG;
 
-  // Build WhatsApp URL once
-  var waUrl =
-    LANDING_CONFIG.social.whatsapp ||
-    'https://wa.me/' +
-      LANDING_CONFIG.whatsappNumber +
-      '?text=' +
-      encodeURIComponent(LANDING_CONFIG.whatsappMessage);
+  var rawWaDigits = String(LANDING_CONFIG.whatsappNumber || '').replace(/[^\d]/g, '');
+  var waUrl = (LANDING_CONFIG.social.whatsapp && LANDING_CONFIG.social.whatsapp !== '#')
+    ? LANDING_CONFIG.social.whatsapp
+    : (rawWaDigits
+        ? ('https://wa.me/' + rawWaDigits + '?text=' + encodeURIComponent(LANDING_CONFIG.whatsappMessage))
+        : '#');
 
-  // Hydrate editable contact & social links
   function hydrateEditableLinks() {
     document.querySelectorAll('[data-whatsapp-link]').forEach(function (el) {
       el.setAttribute('href', waUrl);
+      if (waUrl === '#') {
+        el.removeAttribute('target');
+        el.removeAttribute('rel');
+      }
     });
 
     var phoneEl = document.querySelector('[data-contact="phone"]');
@@ -98,7 +100,6 @@
       }
     }
 
-    // Sync portal buttons in new sections with existing portal navigation
     document.querySelectorAll('[data-section-portal]').forEach(function (el) {
       var target = el.getAttribute('data-section-portal');
       var url = LANDING_CONFIG.links[target] || LANDING_CONFIG.links.signIn;
@@ -106,7 +107,6 @@
     });
   }
 
-  // Smooth Scroll Animations via IntersectionObserver
   function initScrollReveal() {
     var revealEls = document.querySelectorAll('.scroll-reveal');
     if (!revealEls.length) return;
@@ -138,7 +138,6 @@
     });
   }
 
-  // Animated Stat Counters in Deep Green Strip
   function initStatCounters() {
     var strip = document.getElementById('stats');
     if (!strip) return;
@@ -209,7 +208,6 @@
     statsObserver.observe(strip);
   }
 
-  // FAQ Accordion (smooth expand/collapse)
   function initFaqAccordion() {
     var faqItems = document.querySelectorAll('.faq-item');
     if (!faqItems.length) return;
@@ -221,7 +219,6 @@
       trigger.addEventListener('click', function () {
         var isAlreadyOpen = item.classList.contains('is-open');
 
-        // Close others for a clean single-open accordion experience
         faqItems.forEach(function (other) {
           other.classList.remove('is-open');
           var otherBtn = other.querySelector('.faq-trigger');
@@ -236,7 +233,6 @@
     });
   }
 
-  // Back-to-Top Button Visibility & Smooth Scroll
   function initBackToTop() {
     var btn = document.getElementById('back-to-top-btn');
     if (!btn) return;
